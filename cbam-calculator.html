@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-page="cb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CBAM cost calculator 2026 — CN code screening, 50 t de minimis and certificate estimate</title>
+<meta name="description" content="Free EU CBAM calculator: enter a CN code and annual tonnage to check scope, the 50-tonne de minimis, 2026 default-value mark-up, free-allocation adjustment and the estimated certificate cost in euro. Runs locally in your browser.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/cbam-calculator.html">
+<link rel="alternate" hreflang="en" href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/cbam-calculator.html?lang=en">
+<link rel="alternate" hreflang="de" href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/cbam-calculator.html?lang=de">
+<link rel="alternate" hreflang="fr" href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/cbam-calculator.html?lang=fr">
+<link rel="alternate" hreflang="es" href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/cbam-calculator.html?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/cbam-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<meta name="theme-color" content="#12356b">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Trade Lab">
+<meta property="og:title" content="CBAM cost calculator 2026 — what your certificates will cost">
+<meta property="og:description" content="CN code scope check, 50-tonne de minimis, 2026 default-value mark-up and free-allocation adjustment, priced at the current EU ETS level. Free, in your browser.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/eu-trade-calc/cbam-calculator.html">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312356b'/%3E%3Ctext x='32' y='45' font-size='30' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3ECB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CBAM cost calculator 2026","url":"https://jwrkh0943-ctrl.github.io/eu-trade-calc/cbam-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","browserRequirements":"JavaScript required","inLanguage":["en","de","fr","es"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Screens an EU CBAM good by CN code, checks the 50-tonne annual de minimis and estimates the certificates to surrender at the EU ETS-based certificate price.","featureList":["CN code scope check against Annex I of Regulation (EU) 2023/956","50-tonne cumulative de minimis test","2026-2028 default-value mark-up","Free-allocation adjustment from IR (EU) 2025/2620 benchmarks","Certificate cost at published 2026 quarterly prices"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"I import 30 tonnes of steel a year. Is anything due under CBAM?","acceptedAnswer":{"@type":"Answer","text":"No. Under the 50-tonne cumulative de minimis there is no authorisation, no declaration and no certificates. The threshold counts cement, steel, aluminium and fertilisers together per importer per calendar year."}},
+{"@type":"Question","name":"Default values or verified actual emissions for CBAM?","acceptedAnswer":{"@type":"Answer","text":"Default values carry a mark-up of 10 % in 2026, 20 % in 2027 and 30 % from 2028 (1 % for fertilisers) but need no verifier. Actual values need a report from an accredited verifier and are usually lower. Compare both, including the verifier's fee."}},
+{"@type":"Question","name":"Which carbon price applies to 2026 CBAM imports?","acceptedAnswer":{"@type":"Answer","text":"The CBAM certificate price is the volume-weighted average of EU ETS auction prices for the quarter of importation: 75.36 euro (Q1), 75.28 euro (Q2) and 82.32 euro (Q3) for 2026. The Q4 2026 price is published on 4 January 2027."}},
+{"@type":"Question","name":"Is this the official EU CBAM calculator?","acceptedAnswer":{"@type":"Answer","text":"No. It is an independent screening and budgeting tool based on Regulation (EU) 2023/956, Regulation (EU) 2025/2083, IR (EU) 2025/2620 and IR (EU) 2025/2621. The national competent authority and the CBAM registry decide the actual obligation."}}]}
+</script>
+<link rel="preload" href="cbam-data.js" as="script">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="head-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">TL</span><span class="full" data-i18n="brand.name">Trade Lab</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="cbam-calculator.html" aria-current="page" data-i18n="nav.cbam">CBAM calculator</a>
+      <a href="eudr-geojson-validator.html" data-i18n="nav.eudr">EUDR checker</a>
+      <a class="opt" href="https://jwrkh0943-ctrl.github.io/" data-i18n="nav.hub">All free tools</a>
+      <span class="langsw" role="group" data-i18n-aria="nav.lang" aria-label="Language">
+        <button type="button" data-setlang="en" aria-pressed="true">EN</button><button type="button" data-setlang="de" aria-pressed="false">DE</button><button type="button" data-setlang="fr" aria-pressed="false">FR</button><button type="button" data-setlang="es" aria-pressed="false">ES</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="cb.hero.eyebrow">CBAM · definitive period since 1 January 2026</span></span>
+    <h1 data-i18n-html="cb.hero.h1">Your CBAM certificate bill, <span class="hl">before the customs entry</span></h1>
+    <p class="lede" data-i18n="cb.hero.lede">Enter a CN code and your annual tonnage. The calculator checks whether the good is in scope, whether you cross the 50-tonne de minimis, applies the 2026 default-value mark-up, subtracts the free-allocation adjustment and prices the certificates at the current EU ETS level.</p>
+    <div class="hero-meta">
+      <span>✓ <span data-i18n="cb.hero.m1">Scope check by CN code</span></span>
+      <span>✓ <span data-i18n="cb.hero.m2">De minimis 50 t / year</span></span>
+      <span>✓ <span data-i18n="cb.hero.m3">No sign-up, no upload</span></span>
+    </div>
+  </section>
+
+  <div class="answer" aria-live="polite">
+    <div class="big"><small data-i18n="cb.answer.label">Example · 500 t of BF/BOF steel, default values</small><span id="quickCost">—</span></div>
+    <div class="txt" data-i18n="cb.answer.text">Steel is in scope, the tonnage is above the de minimis. With 2.0 tCO₂e per tonne before the mark-up, this is the certificate budget for the year. Change any field and the number follows.</div>
+  </div>
+
+  <section class="section">
+    <div class="calc-wrap">
+      <form class="card calc-card" id="form" onsubmit="return false">
+        <h2 data-i18n="cb.calc.title">Your import line</h2>
+        <p class="calc-sub" data-i18n="cb.calc.sub">Everything is calculated in this tab. Nothing is stored or sent.</p>
+
+        <div class="field">
+          <label for="cn" data-i18n="cb.f.cn">CN code</label>
+          <div class="input-row">
+            <input id="cn" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="7208 51 20" placeholder="e.g. 7208 51 20" data-i18n-ph="cb.f.cn.ph">
+          </div>
+          <div class="scope" id="scopeLine"><span class="badge info" id="scopeBadge" data-i18n="cb.scope.unknown">Enter a CN code</span><span id="scopeText"></span></div>
+        </div>
+
+        <div class="field">
+          <label for="vol" data-i18n="cb.f.vol">Annual import volume</label>
+          <div class="input-row">
+            <input id="vol" type="number" min="0" step="1" value="500" inputmode="decimal">
+            <span class="unit" id="volUnit">t</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="mode" data-i18n="cb.f.mode">Emissions data</label>
+          <div class="input-row">
+            <select id="mode">
+              <option value="default" selected data-i18n="cb.mode.default">Default values — mark-up applies</option>
+              <option value="actual" data-i18n="cb.mode.actual">Actual emissions — verified by an accredited verifier</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="see"><span data-i18n="cb.f.see">Specific embedded emissions</span><span class="hint" data-i18n="cb.f.see.hint">tCO₂e per tonne</span></label>
+          <div class="input-row">
+            <input id="see" type="number" min="0" step="0.01" value="2.0" inputmode="decimal">
+            <span class="unit">tCO₂e/t</span>
+          </div>
+          <div class="input-row" id="indWrap" style="margin-top:6px" hidden>
+            <input id="seeInd" type="number" min="0" step="0.01" value="0" inputmode="decimal" aria-label="Indirect emissions">
+            <span class="unit">tCO₂e/t ind.</span>
+          </div>
+          <p class="field-note" data-i18n="cb.f.indirect.note">Counted for cement, fertilisers and sintered ore (2601 12 00). For steel, aluminium and hydrogen only direct emissions are in scope.</p>
+        </div>
+
+        <div class="field">
+          <label for="year" data-i18n="cb.f.year">Import year</label>
+          <div class="input-row">
+            <select id="year">
+              <option value="2026" selected>2026</option>
+              <option value="2027">2027</option>
+              <option value="2028">2028</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="price"><span data-i18n="cb.f.price">CBAM certificate price</span><span class="hint" data-i18n="cb.f.price.hint">EUR per tCO₂e</span></label>
+          <div class="input-row">
+            <input id="price" type="number" min="0" step="0.01" value="82.32" inputmode="decimal">
+            <span class="unit">€/t</span>
+          </div>
+          <div class="chips">
+            <button type="button" class="chip" data-set="price" data-val="75.36">Q1 2026 · 75.36</button>
+            <button type="button" class="chip" data-set="price" data-val="75.28">Q2 · 75.28</button>
+            <button type="button" class="chip is-on" data-set="price" data-val="82.32">Q3 · 82.32</button>
+          </div>
+          <p class="field-note" data-i18n="cb.f.price.note">2026 prices are the Commission’s quarterly EU ETS averages: Q1 75.36, Q2 75.28, Q3 82.32. The Q4 2026 price is due 4 January 2027; from 2027 the price is weekly.</p>
+        </div>
+
+        <details class="adv">
+          <summary data-i18n="cb.adv">Advanced: benchmark route and assumptions</summary>
+          <div class="field">
+            <label for="bm"><span data-i18n="cb.f.bm">Free-allocation benchmark</span><span class="hint" data-i18n="cb.f.bm.hint">tCO₂e per tonne</span></label>
+            <div class="input-row" id="routeWrap" style="margin-bottom:6px">
+              <select id="route"></select>
+            </div>
+            <div class="input-row">
+              <input id="bm" type="number" min="0" step="0.001" value="1.37" inputmode="decimal">
+              <span class="unit">tCO₂e/t</span>
+            </div>
+            <p class="field-note" data-i18n="cb.f.bm.note">Column B of the IR 2025/2620 table (whole production chain, used with default values). Change the route if your plant differs.</p>
+          </div>
+          <div class="field">
+            <label for="other"><span data-i18n="cb.f.other">Other CBAM goods, same importer, same year</span><span class="hint" data-i18n="cb.f.other.hint">tonnes</span></label>
+            <div class="input-row">
+              <input id="other" type="number" min="0" step="1" value="0" inputmode="decimal">
+              <span class="unit">t</span>
+            </div>
+            <p class="field-note" id="otherNote" data-i18n="cb.f.other.note">The 50-tonne threshold is cumulative across cement, steel, aluminium and fertilisers — not per product or per shipment.</p>
+          </div>
+        </details>
+
+        <div class="actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="reset" data-i18n="common.reset">Reset</button>
+        </div>
+      </form>
+
+      <div>
+        <div class="card result-card" id="resultCard">
+          <div class="result-head">
+            <div class="rh-label" data-i18n="cb.res.label">Estimated CBAM certificate cost</div>
+            <div class="rh-value num" id="rCost" aria-live="polite">—</div>
+            <div class="rh-sub" id="rSub">—</div>
+            <span class="rh-pill" data-i18n="cb.res.pill">Budget estimate · not a customs declaration</span>
+          </div>
+          <div class="result-body">
+            <ul class="kpis">
+              <li class="kpi"><dt data-i18n="cb.k.scope">Scope</dt><dd id="kScope">—</dd></li>
+              <li class="kpi"><dt data-i18n="cb.k.dm">De minimis</dt><dd id="kDm">—</dd></li>
+              <li class="kpi"><dt data-i18n="cb.k.cert">Certificates</dt><dd id="kCert">—</dd></li>
+              <li class="kpi"><dt data-i18n="cb.k.unit">Cost per tonne</dt><dd id="kUnit">—</dd></li>
+              <li class="kpi"><dt data-i18n="cb.t.price">Certificate price</dt><dd id="kPrice">—</dd></li>
+              <li class="kpi"><dt data-i18n="cb.t.net">Net emissions per tonne</dt><dd id="kNet">—</dd></li>
+            </ul>
+
+            <div class="tbl-wrap">
+              <table class="result-tbl">
+                <thead><tr><th scope="col" data-i18n="cb.t.line">Line</th><th scope="col" class="r" data-i18n="cb.t.value">Value</th></tr></thead>
+                <tbody>
+                  <tr><td data-i18n="cb.t.qty">Imported quantity</td><td class="r" id="tQty">—</td></tr>
+                  <tr><td data-i18n="cb.t.see">Embedded emissions per tonne</td><td class="r" id="tSee">—</td></tr>
+                  <tr><td data-i18n="cb.t.markup">Default-value mark-up</td><td class="r" id="tMarkup">—</td></tr>
+                  <tr><td><span data-i18n="cb.t.bm">Free-allocation adjustment</span><small id="tBmSub"></small></td><td class="r" id="tBm">—</td></tr>
+                  <tr class="total"><td data-i18n="cb.t.net">Net emissions per tonne</td><td class="r" id="tNet">—</td></tr>
+                  <tr><td data-i18n="cb.t.cert">Certificates to surrender</td><td class="r" id="tCert">—</td></tr>
+                  <tr><td data-i18n="cb.t.cost">Estimated cost</td><td class="r" id="tCost">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="tbl-wrap">
+              <table class="result-tbl">
+                <thead><tr><th scope="col" data-i18n="cb.t.compare">The same volume in the next years</th><th scope="col" class="r" data-i18n="cb.t.markupcol">Mark-up</th><th scope="col" class="r" data-i18n="cb.t.factor">CBAM factor</th><th scope="col" class="r" data-i18n="cb.t.costcol">Estimate</th></tr></thead>
+                <tbody id="yearRows"></tbody>
+              </table>
+            </div>
+
+            <div class="callout" id="dmNote"><span class="ci" aria-hidden="true">🧾</span><div id="dmText">—</div></div>
+          </div>
+          <div class="result-foot">
+            <span data-i18n="cb.note">Estimate only. Carbon price already paid in the country of production (Article 9), verifier costs, precursor data and, for steel and aluminium, indirect emissions are outside this number.</span>
+          </div>
+        </div>
+
+        <div class="cta-card">
+          <h3 data-i18n="cb.cta.title">Doing this for a whole year of imports?</h3>
+          <p data-i18n="cb.cta.lede">One CN line takes a minute. A year of shipments, several suppliers and a buyer asking for evidence is a different job — that is what the kit is for.</p>
+          <ul>
+            <li data-i18n="cb.cta.li1">CBAM annual import &amp; certificate workbook (Excel, formulas included)</li>
+            <li data-i18n="cb.cta.li2">Supplier emissions request letter (EN/DE) and evidence checklist</li>
+            <li data-i18n="cb.cta.li3">Batch GeoJSON/CSV workflow guide and an off-line batch checker</li>
+          </ul>
+          <div class="cta-actions">
+            <a class="btn btn-accent btn-sm" id="kitLink" href="https://7118239603124.gumroad.com/l/cbam-eudr-batch-kit" rel="sponsored noopener" target="_blank" data-aff="gumroad"><span data-i18n="cb.cta.btn">Get the €29 kit</span></a>
+            <span class="price">$29</span>
+          </div>
+          <p class="disclosure" data-i18n="cb.cta.note">One-off payment · instant download · Gumroad</p>
+          <p class="cta-hub"><a href="eudr-geojson-validator.html">→ <span data-i18n="nav.eudr">EUDR checker</span></a> · <a href="https://jwrkh0943-ctrl.github.io/" data-i18n="nav.hub">All free tools</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section prose">
+    <h2 data-i18n="cb.prose.h2">How the 2026 calculation works</h2>
+    <p data-i18n="cb.prose.p1">A CBAM obligation is not a tax on the invoice value: it is a number of certificates, one per tonne of CO₂e that was not already covered by free allocation in the EU ETS. Three numbers decide it — the embedded intensity of your good, the benchmark an EU producer would get for the same good, and the year, because free allocation is phased out between 2026 and 2034.</p>
+    <div class="formula" data-i18n="cb.prose.formula">certificates (tCO₂e) = quantity × max(0, SEE − benchmark × CBAM factor)
+cost (EUR)        = certificates × certificate price
+SEE (default)     = default value × (1 + mark-up)</div>
+
+    <h3 data-i18n="cb.prose.h3a">The mark-up is the price of not asking your supplier</h3>
+    <p data-i18n="cb.prose.p2">Using default values is a free choice, not a last resort, but the Commission adds a mark-up: 10 % in 2026, 20 % in 2027 and 30 % from 2028 for cement, steel, aluminium and hydrogen; 1 % for fertilisers; none for electricity. In exchange you need no accredited verifier. For small volumes the default route often wins; for a plant with clean power and a cooperative supplier, verified actuals can be cheaper even after paying the verifier.</p>
+
+    <h3 data-i18n="cb.prose.h3b">The 50-tonne line is cumulative</h3>
+    <p data-i18n="cb.prose.p3">Since Regulation (EU) 2025/2083 the de minimis is a single mass threshold: 50 tonnes of CBAM goods per importer per calendar year, counting cement, iron and steel, aluminium and fertilisers together. Below it, no authorisation and no declaration. Above it, the whole year is in scope and you should already hold authorised CBAM declarant status before the goods arrive.</p>
+
+    <h3 data-i18n="cb.prose.h3c">What this page does not do</h3>
+    <p data-i18n="cb.prose.p4">It does not deduct a carbon price already paid at origin, it does not model precursor emissions separately, and it does not replace the EU CBAM registry. It is a screening and budgeting tool: enough to see whether a product line is worth the paperwork, and to put a number in front of a buyer or a controller before the first declaration is due on 30 September 2027.</p>
+  </section>
+
+  <section class="section faq">
+    <h2 data-i18n="cb.faq.h2">Questions importers ask</h2>
+    <details><summary data-i18n="cb.faq.q1">I import 30 tonnes of steel a year. Is anything due?</summary><p data-i18n="cb.faq.a1">No. Under the 50-tonne cumulative de minimis there is no authorisation, no declaration and no certificates. Keep the tonnage record anyway: the threshold is cumulative across cement, steel, aluminium and fertilisers, and it is reviewed every year by 30 April, so a small increase in volume can put you over the line mid-year.</p></details>
+    <details><summary data-i18n="cb.faq.q2">Default values or my supplier’s real numbers?</summary><p data-i18n="cb.faq.a2">Default values carry a mark-up of 10 % in 2026, 20 % in 2027 and 30 % from 2028 (1 % for fertilisers) but need no verifier. Actual values need a report from an accredited verifier and usually bring a lower intensity. Run both: this calculator shows the certificate cost, and you add the verifier quote to compare.</p></details>
+    <details><summary data-i18n="cb.faq.q3">Which carbon price applies to 2026 imports?</summary><p data-i18n="cb.faq.a3">The CBAM certificate price is the volume-weighted average of EU ETS auction prices for the quarter of importation: €75.36 (Q1), €75.28 (Q2) and €82.32 (Q3) for 2026. The Q4 2026 price is published on 4 January 2027, and from 2027 the price is weekly.</p></details>
+    <details><summary data-i18n="cb.faq.q4">Is this the official EU calculator?</summary><p data-i18n="cb.faq.a4">No. Trade Lab is an independent screening tool built on Regulation (EU) 2023/956, the 2025 amendment (2025/2083), the free-allocation rules (IR 2025/2620) and the default-value rules (IR 2025/2621). Your national competent authority and the CBAM registry decide the actual obligation.</p></details>
+  </section>
+
+  <p class="small" style="font-size:12.5px;color:var(--sub);max-width:75ch" data-i18n="cb.disclaimer">Screening and budgeting only. This is not an official EU CBAM declaration, not customs advice and not a substitute for the CBAM registry or a customs broker.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4 data-i18n="common.foot.tools">This site</h4>
+        <ul>
+          <li><a href="index.html" data-i18n="common.foot.home">Trade Lab</a></li>
+          <li><a href="cbam-calculator.html" data-i18n="common.foot.cbam">CBAM calculator</a></li>
+          <li><a href="eudr-geojson-validator.html" data-i18n="common.foot.eudr">EUDR GeoJSON checker</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/privacy.html">Privacy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="common.foot.others">Other free tools</h4>
+        <ul>
+          <li><a href="https://jwrkh0943-ctrl.github.io/">Tools Lab (hub)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/de-rechner/" hreflang="de">Rechenwerk (DE)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/fr-calc/" hreflang="fr">Chiffre Lab (FR)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/es-calc/" hreflang="es">Cifra Lab (ES)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/b2b-calc/">B2B Calc Lab</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="common.source">Sources</h4>
+        <ul>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2023/956/oj" target="_blank" rel="noopener">Regulation (EU) 2023/956</a></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2025/2083/oj" target="_blank" rel="noopener">Regulation (EU) 2025/2083</a></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg_impl/2025/2620/oj" target="_blank" rel="noopener">IR (EU) 2025/2620</a></li>
+          <li><a href="https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/price-cbam-certificates_en" target="_blank" rel="noopener">Certificate prices</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-note" data-i18n="common.foot.legal">Trade Lab is an independent tool, not a law firm, customs broker or consultancy.</p>
+    <p class="legal" data-i18n="common.foot.rights">© 2026 Trade Lab · Rules checked December 2026</p>
+  </div>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="cbam-data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var T = function (k, v) { return window.I18N.t(k, v); };
+  var num = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 });
+  var num1 = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 1 });
+  var num2 = new Intl.NumberFormat('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var eur = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+  var eur2 = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var D = window.CBAM_DATA || {};
+
+  var FACTOR = { 2026: 0.975, 2027: 0.95, 2028: 0.90 };
+  var MARKUP = {
+    cement: { 2026: 0.10, 2027: 0.20, 2028: 0.30 },
+    steel: { 2026: 0.10, 2027: 0.20, 2028: 0.30 },
+    aluminium: { 2026: 0.10, 2027: 0.20, 2028: 0.30 },
+    hydrogen: { 2026: 0.10, 2027: 0.20, 2028: 0.30 },
+    fertilisers: { 2026: 0.01, 2027: 0.01, 2028: 0.01 },
+    electricity: { 2026: 0, 2027: 0, 2028: 0 }
+  };
+  var SAMPLE_SEE = { cement: 0.85, steel: 2.0, aluminium: 9.5, fertilisers: 1.9, hydrogen: 11.0, electricity: 0.4 };
+  var INDIRECT = { cement: true, fertilisers: true, steel: false, aluminium: false, hydrogen: false, electricity: false };
+  function sectorName(s) { return s ? T('cb.sector.' + s) : '—'; }
+
+  function digits(s) { return String(s || '').replace(/[^0-9]/g, ''); }
+
+  function steelExcluded(cn) {
+    if (cn.slice(0, 4) !== '7202' && cn.slice(0, 4) !== '7204') { return false; }
+    if (cn.slice(0, 4) === '7204') { return true; }
+    /* Annex I keeps only ferro-manganese (7202 11, 7202 19), ferro-chromium (7202 41, 7202 49) and ferro-nickel (7202 60) */
+    var inScope = ['720211', '720219', '720241', '720249', '720260'];
+    for (var i = 0; i < inScope.length; i++) { if (cn.slice(0, 6) === inScope[i]) { return false; } }
+    return true;
+  }
+
+  function scopeOf(cn) {
+    if (!cn) { return { status: 'unknown' }; }
+    if (cn.length < 4) { return { status: 'unknown' }; }
+    if (cn.slice(0, 8) === '25070080' || cn.slice(0, 4) === '2523') { return { status: 'in', sector: 'cement' }; }
+    if (cn.slice(0, 4) === '2716') { return { status: 'in', sector: 'electricity' }; }
+    if (cn.slice(0, 4) === '2808' || cn.slice(0, 4) === '2814' || cn.slice(0, 6) === '283421') { return { status: 'in', sector: 'fertilisers' }; }
+    if (cn.slice(0, 4) === '3102') { return { status: 'in', sector: 'fertilisers' }; }
+    if (cn.slice(0, 4) === '3105') { return cn.slice(0, 6) === '310560' ? { status: 'out' } : { status: 'in', sector: 'fertilisers' }; }
+    if (cn.slice(0, 6) === '280410') { return { status: 'in', sector: 'hydrogen' }; }
+    if (cn.slice(0, 6) === '260112') { return { status: 'in', sector: 'steel' }; }
+    if (cn.slice(0, 2) === '72') { return steelExcluded(cn) ? { status: 'excluded', sector: 'steel' } : { status: 'in', sector: 'steel' }; }
+    if (cn.slice(0, 4) === '7301' || cn.slice(0, 4) === '7302' || /^73(0[3-9]|1[01]|18|26)/.test(cn)) { return { status: 'in', sector: 'steel' }; }
+    if (cn.slice(0, 2) === '76' && /^76(0[1-9]|1[0-6])/.test(cn)) { return { status: 'in', sector: 'aluminium' }; }
+    return { status: 'out' };
+  }
+
+  function benchRows(cn) {
+    if (!cn) { return null; }
+    if (D[cn]) { return { rows: [D[cn]], exact: true }; }
+    var lens = [6, 4];
+    for (var i = 0; i < lens.length; i++) {
+      var p = cn.slice(0, lens[i]);
+      if (p.length < lens[i]) { continue; }
+      var keys = Object.keys(D).filter(function (k) { return k.slice(0, lens[i]) === p; });
+      if (keys.length) {
+        return { rows: keys.slice(0, 24).map(function (k) { return D[k]; }), exact: false, count: keys.length };
+      }
+    }
+    return null;
+  }
+
+  function routeOptions(rows, col) {
+    var out = [], seen = {};
+    rows.forEach(function (r) {
+      (r[col] || []).forEach(function (pair) {
+        var v = pair[0], label = pair[1] || 'default';
+        var key = v + '|' + label;
+        if (seen[key]) { return; }
+        seen[key] = 1;
+        out.push({ v: v, label: label });
+      });
+    });
+    return out;
+  }
+
+  var state = { sector: null, status: 'unknown', rows: null };
+
+  function fillRoutes() {
+    var cn = digits($('cn').value);
+    state.status = scopeOf(cn).status;
+    state.sector = scopeOf(cn).sector || null;
+    var wrap = $('routeWrap');
+    var sel = $('route');
+    var got = benchRows(cn);
+    state.rows = got;
+    sel.innerHTML = '';
+    if (!got) {
+      wrap.hidden = true;
+      return;
+    }
+    var opts = routeOptions(got.rows, $('mode').value === 'actual' ? 'a' : 'b');
+    if (!opts.length) { wrap.hidden = true; return; }
+    wrap.hidden = opts.length < 2;
+    opts.forEach(function (o) {
+      var el = document.createElement('option');
+      el.value = String(o.v);
+      el.textContent = o.label + ' · ' + o.v;
+      sel.appendChild(el);
+    });
+    if (opts.length && !wrap.hidden) {
+      $('bm').value = opts[0].v;
+    }
+  }
+
+  function benchmarkNow() {
+    var manual = parseFloat($('bm').value);
+    return isFinite(manual) ? manual : 0;
+  }
+
+  function calculate(year, price, massOverride) {
+    var sector = state.sector;
+    var mode = $('mode').value;
+    var yearStr = String(year);
+    var mass = massOverride === undefined ? Math.max(0, parseFloat($('vol').value) || 0) : massOverride;
+    var seeDirect = Math.max(0, parseFloat($('see').value) || 0);
+    var seeInd = INDIRECT[sector] ? Math.max(0, parseFloat($('seeInd').value) || 0) : 0;
+    var see = seeDirect + seeInd;
+    var markup = sector ? (MARKUP[sector][yearStr] || 0) : 0;
+    var seeEff = mode === 'default' ? see * (1 + markup) : see;
+    var factor = FACTOR[yearStr] || 0.975;
+    var bm = sector === 'electricity' ? 0 : benchmarkNow();
+    var faa = sector === 'electricity' ? 0 : bm * factor;
+    var net = Math.max(0, seeEff - faa);
+    var cert = mass * net;
+    var cost = cert * price;
+    return {
+      sector: sector, mode: mode, year: yearStr, mass: mass, see: see, seeDirect: seeDirect, seeInd: seeInd,
+      markup: markup, seeEff: seeEff, factor: factor, bm: bm, faa: faa, net: net, cert: cert, cost: cost,
+      price: price, unitCost: mass ? cost / mass : 0
+    };
+  }
+
+  function render() {
+    var cn = digits($('cn').value);
+    var sc = scopeOf(cn);
+    var sector = sc.sector || null;
+    var status = sc.status;
+    state.sector = sector;
+    state.status = status;
+
+    var badge = $('scopeBadge');
+    var text = $('scopeText');
+    badge.className = 'badge ' + (status === 'in' ? 'ok' : (status === 'excluded' ? 'warn' : (status === 'out' ? 'bad' : 'info')));
+    var key = status === 'in' ? (sector === 'hydrogen' ? 'cb.scope.hydrogen' : (sector === 'electricity' ? 'cb.scope.elec' : 'cb.scope.in'))
+      : (status === 'excluded' ? 'cb.scope.excluded' : (status === 'out' ? 'cb.scope.out' : 'cb.scope.unknown'));
+    badge.textContent = T(key);
+    if (status === 'in') {
+      text.innerHTML = ' <b>' + sectorName(sector) + '</b> · ' + T('cb.scope.note');
+    } else if (status === 'out') {
+      text.textContent = ' ' + T('cb.scope.outnote');
+    } else if (status === 'excluded') {
+      text.textContent = ' ' + T('cb.scope.exnote');
+    } else {
+      text.textContent = '';
+    }
+
+    $('indWrap').hidden = !INDIRECT[sector];
+    $('volUnit').textContent = sector === 'electricity' ? 'MWh' : 't';
+    $('otherNote').textContent = (sector === 'electricity' || sector === 'hydrogen') ? T('cb.f.other.off') : T('cb.f.other.note');
+
+    var price = Math.max(0, parseFloat($('price').value) || 0);
+    var r = calculate(parseInt($('year').value, 10), price);
+
+    var outOfScope = status !== 'in';
+    var cost = outOfScope ? 0 : r.cost;
+    var cert = outOfScope ? 0 : r.cert;
+
+    $('rCost').textContent = eur.format(cost);
+    $('rSub').textContent = outOfScope ? T('cb.scope.out') : T('cb.res.sub', { cert: num.format(cert), price: num2.format(price) });
+
+    $('kScope').textContent = sectorName(sector);
+    var total = r.mass + Math.max(0, parseFloat($('other').value) || 0);
+    var dm;
+    if (sector === 'electricity' || sector === 'hydrogen') { dm = 'na'; }
+    else if (outOfScope) { dm = 'na'; }
+    else { dm = total > 50 ? 'over' : 'under'; }
+    $('kDm').textContent = dm === 'na' ? T('cb.k.dm.na') : (dm === 'over' ? T('cb.k.dm.over') : T('cb.k.dm.under'));
+    $('kDm').className = dm === 'over' ? 'neg' : '';
+    $('kCert').textContent = num.format(cert) + ' t';
+    $('kUnit').textContent = eur2.format(r.unitCost);
+    $('kPrice').textContent = eur2.format(price);
+    $('kNet').textContent = num2.format(outOfScope ? 0 : r.net) + ' t';
+
+    $('tQty').textContent = num.format(r.mass) + ' ' + (sector === 'electricity' ? 'MWh' : 't');
+    $('tSee').textContent = num2.format(r.see) + ' tCO₂e/' + (sector === 'electricity' ? 'MWh' : 't');
+    $('tMarkup').textContent = r.markup ? '+' + num1.format(r.markup * 100) + ' %' : '—';
+    $('tBmSub').textContent = sector === 'electricity' ? 'no free allocation for electricity' : T('cb.t.bm.sub', { bm: num2.format(r.bm), f: num1.format(r.factor * 100) + ' %' });
+    $('tBm').textContent = sector === 'electricity' ? '—' : '−' + num2.format(r.faa) + ' t';
+    $('tNet').textContent = num2.format(outOfScope ? 0 : r.net) + ' t';
+    $('tCert').textContent = num.format(cert) + ' tCO₂e';
+    $('tCost').textContent = eur.format(cost);
+
+    $('quickCost').textContent = eur.format(cost);
+
+    var rows = '';
+    [2026, 2027, 2028].forEach(function (y) {
+      var rr = calculate(y, price);
+      rows += '<tr' + (String(y) === r.year ? ' class="total"' : '') + '><td>' + y + '</td><td class="r">' +
+        (rr.markup ? '+' + num1.format(rr.markup * 100) + ' %' : '—') + '</td><td class="r">' +
+        num1.format(rr.factor * 100) + ' %</td><td class="r">' + eur.format(outOfScope ? 0 : rr.cost) + '</td></tr>';
+    });
+    $('yearRows').innerHTML = rows;
+
+    var note = $('dmNote');
+    var dmText = $('dmText');
+    if (outOfScope) {
+      note.className = 'callout';
+      dmText.textContent = T('cb.scope.outnote');
+    } else if (dm === 'na') {
+      note.className = 'callout warn';
+      dmText.textContent = T('cb.dm.na');
+    } else if (dm === 'under') {
+      note.className = 'callout good';
+      dmText.textContent = T('cb.dm.under', { total: num.format(total) });
+    } else {
+      note.className = 'callout warn';
+      dmText.textContent = T('cb.dm.over', { total: num.format(total) });
+    }
+    if (!outOfScope && cert === 0) {
+      note.className = 'callout';
+      dmText.textContent = T('cb.zero');
+    }
+    window.__cbam = { calculate: calculate, scopeOf: scopeOf, state: function () { return r; } };
+  }
+
+  function defaults() {
+    $('cn').value = '7208 51 20'; $('vol').value = 500; $('mode').value = 'default';
+    $('see').value = 2.0; $('seeInd').value = 0; $('year').value = '2026';
+    $('price').value = 82.32; $('other').value = 0; $('bm').value = 1.37;
+    fillRoutes(); render();
+  }
+
+  ['cn', 'vol', 'mode', 'see', 'seeInd', 'year', 'price', 'bm', 'other'].forEach(function (id) {
+    $(id).addEventListener('input', function () { if (id === 'cn' || id === 'mode') { fillRoutes(); } render(); });
+    $(id).addEventListener('change', function () { if (id === 'cn' || id === 'mode') { fillRoutes(); } render(); });
+  });
+  $('route').addEventListener('change', function () { $('bm').value = $('route').value; render(); });
+  Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (b) {
+    b.addEventListener('click', function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (x) { x.classList.remove('is-on'); });
+      b.classList.add('is-on');
+      $(b.getAttribute('data-set')).value = b.getAttribute('data-val');
+      render();
+    });
+  });
+  $('reset').addEventListener('click', defaults);
+
+  /* keep the language switch from losing typed values */
+  window.__saveState = function () {
+    try {
+      sessionStorage.setItem('tl.cbam', JSON.stringify({
+        cn: $('cn').value, vol: $('vol').value, mode: $('mode').value, see: $('see').value,
+        seeInd: $('seeInd').value, year: $('year').value, price: $('price').value,
+        bm: $('bm').value, other: $('other').value
+      }));
+    } catch (e) { /* ignore */ }
+  };
+  (function start() {
+    var restored = false;
+    try {
+      var raw = sessionStorage.getItem('tl.cbam');
+      if (raw) {
+        var s = JSON.parse(raw);
+        Object.keys(s).forEach(function (k) { if ($(k)) { $(k).value = s[k]; } });
+        restored = true;
+      }
+    } catch (e) { /* ignore */ }
+    fillRoutes();
+    if (restored) { render(); } else { defaults(); }
+
+    function relabel() { window.I18N.apply(document); render(); }
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', relabel); }
+    else { relabel(); }
+  })();
+})();
+</script>
+<script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+<script>
+(function () {
+  function loadRS() {
+    var s = document.createElement('script');
+    s.src = 'https://jwrkh0943-ctrl.github.io/report-share.js';
+    s.setAttribute('data-report-target', '#resultCard');
+    s.setAttribute('data-cta-href', 'https://7118239603124.gumroad.com/l/cbam-eudr-batch-kit');
+    s.setAttribute('data-cta-label', 'CBAM & EUDR batch kit');
+    s.setAttribute('data-cta-note', 'Annual import workbook + templates');
+    s.setAttribute('data-lang', (window.I18N && window.I18N.lang) || 'en');
+    document.body.appendChild(s);
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', loadRS); } else { loadRS(); }
+})();
+</script>
+</body>
+</html>
