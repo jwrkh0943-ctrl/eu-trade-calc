@@ -1154,7 +1154,7 @@
   "pw.why.small": "Trade Lab est indépendant et sans lien avec la Commission européenne. Le règlement et votre autorité nationale priment ; cet outil est une aide au tri, pas une évaluation de conformité.",
   "pw.faq.h2": "Les premières questions",
   "pw.q1": "Dois-je changer mes cartons maintenant ?",
-  "pw.a1": "Pas à cause du plafond de 50 %. Jusqu'à fin 2029, l'ancienne norme de minimisation s'applique ; le nouveau plafond est une obligation de 2030. Commencer tôt coûte moins cher, car les gammes de cartons et les postes de emballage sont ce qui change le plus lentement.",
+  "pw.a1": "Pas à cause du plafond de 50 %. Jusqu'à fin 2029, l'ancienne norme de minimisation s'applique ; le nouveau plafond est une obligation de 2030. Commencer tôt coûte moins cher, car les gammes de cartons et les postes d'emballage sont ce qui change le plus lentement.",
   "pw.q2": "Je suis un petit vendeur hors UE. Cela me concerne-t-il ?",
   "pw.a2": "Oui. Un producteur non établi dans un État membre où il met des emballages à disposition doit y désigner un mandataire par mandat écrit. Les places de marché et les opérateurs logistiques ont aussi des obligations : la première question est de savoir qui est producteur pour chaque colis.",
   "pw.q3": "Ma place de marché gère-t-elle déjà l'EPR pour moi ?",
