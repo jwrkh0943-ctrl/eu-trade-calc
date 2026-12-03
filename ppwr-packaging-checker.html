@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-page="pw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PPWR packaging checker — 50% empty space calculator and 27-country EPR map</title>
+<meta name="description" content="Free PPWR checker for e-commerce: measure the empty space ratio of a parcel against the 50% cap of Article 24 (from 1 January 2030) and see which of the 27 national packaging EPR registers and schemes applies to you. Regulation (EU) 2025/40.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/ppwr-packaging-checker.html">
+<link rel="alternate" hreflang="en" href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/ppwr-packaging-checker.html?lang=en">
+<link rel="alternate" hreflang="de" href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/ppwr-packaging-checker.html?lang=de">
+<link rel="alternate" hreflang="fr" href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/ppwr-packaging-checker.html?lang=fr">
+<link rel="alternate" hreflang="es" href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/ppwr-packaging-checker.html?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/ppwr-packaging-checker.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<meta name="theme-color" content="#12356b">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Trade Lab">
+<meta property="og:title" content="PPWR packaging checker — 50% empty space and the 27 EPR registers">
+<meta property="og:description" content="The cap is 50%, not 40%, and it starts in 2030 — not August 2026. Measure your parcel and find your national register.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/eu-trade-calc/ppwr-packaging-checker.html">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312356b'/%3E%3Ctext x='32' y='45' font-size='24' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3EPW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"PPWR packaging checker","url":"https://jwrkh0943-ctrl.github.io/eu-trade-calc/ppwr-packaging-checker.html","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","browserRequirements":"JavaScript required","inLanguage":["en","de","fr","es"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Measures the empty space ratio of e-commerce, grouped and transport packaging against the 50 % cap of Article 24 of Regulation (EU) 2025/40, and maps the packaging extended producer responsibility register and scheme of each of the 27 Member States.","featureList":["Empty space ratio against the 50 % cap of Article 24","Sales packaging rule of Article 24(4) from 12 February 2028","Void fill counted as empty space, as the text requires","Exemptions for sales packaging used as e-commerce packaging and re-use systems","27-country EPR register and scheme table","Authorised representative test for sellers outside the Member State"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"When does the 50% empty space rule start?","acceptedAnswer":{"@type":"Answer","text":"Article 24(1) applies from 1 January 2030 or three years after the entry into force of the implementing act setting the calculation method, whichever is later. That act is due by 12 February 2028, so a late act pushes the date into 2031."}},
+{"@type":"Question","name":"Is the limit 40% or 50%?","acceptedAnswer":{"@type":"Answer","text":"50%. The 40% figure circulating in 2025 and 2026 belongs to no provision of Regulation (EU) 2025/40. Article 24(1) sets the maximum empty space ratio at 50% for grouped, transport and e-commerce packaging."}},
+{"@type":"Question","name":"Does void fill count as empty space?","acceptedAnswer":{"@type":"Answer","text":"Yes. Article 24(3) says space filled by paper cuttings, air cushions, bubble wrap, sponge, foam, wood wool or polystyrene chips counts as empty space. Switching filler material does not change the ratio; only a smaller box does."}},
+{"@type":"Question","name":"Do I have to register in every Member State where I sell?","acceptedAnswer":{"@type":"Answer","text":"A producer registers in each Member State where it first makes packaging or packaged products available, and appoints an authorised representative by written mandate in every Member State where it is not established. The registers are still the national EPR registers: the PPWR register of Article 44 is not in place yet."}}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="head-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">TL</span><span class="full" data-i18n="brand.name">Trade Lab</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="cbam-calculator.html" data-i18n="nav.cbam">CBAM calculator</a>
+      <a href="eudr-geojson-validator.html" data-i18n="nav.eudr">EUDR checker</a>
+      <a class="opt2" href="battery-dpp-generator.html" data-i18n="nav.bd">Battery passport</a>
+      <a class="opt2" href="cra-sbom-generator.html" data-i18n="nav.cr">CRA SBOM</a>
+      <a class="opt2" href="ppwr-packaging-checker.html" aria-current="page" data-i18n="nav.pw">PPWR packaging</a>
+      <a class="opt" href="https://jwrkh0943-ctrl.github.io/" data-i18n="nav.hub">All free tools</a>
+      <span class="langsw" role="group" data-i18n-aria="nav.lang" aria-label="Language">
+        <button type="button" data-setlang="en" aria-pressed="true">EN</button><button type="button" data-setlang="de" aria-pressed="false">DE</button><button type="button" data-setlang="fr" aria-pressed="false">FR</button><button type="button" data-setlang="es" aria-pressed="false">ES</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="pw.hero.eyebrow">PPWR · in force since 12 August 2026</span></span>
+    <h1 data-i18n-html="pw.hero.h1">Half the box is air. <span class="hl">50 % is the line.</span></h1>
+    <p class="lede" data-i18n="pw.hero.lede">Regulation (EU) 2025/40 caps the empty space ratio of grouped, transport and e-commerce packaging at 50 % — from 1 January 2030 at the earliest, not from August 2026. Measure the parcel you are shipping today, then find the register you owe money to.</p>
+    <div class="hero-meta">
+      <span>✓ <span data-i18n="pw.hero.m1">Article 24 worked out, void fill included</span></span>
+      <span>✓ <span data-i18n="pw.hero.m2">27 national EPR registers</span></span>
+      <span>✓ EN · DE · FR · ES</span>
+    </div>
+  </section>
+
+  <section class="answer" aria-live="polite">
+    <div class="big"><small data-i18n="pw.answer.label">Today's parcel against the cap</small><span id="quickRatio">—</span></div>
+    <div class="txt" id="quickText" data-i18n="pw.answer.text">The example is a 40 × 30 × 20 cm shipping carton holding a 24 × 16 × 10 cm retail box. Fill in your own dimensions below: empty space is the outer volume minus the volume of the sales packaging inside, and any filler counts as empty.</div>
+  </section>
+
+  <section class="section">
+    <h2 data-i18n="pw.space.h2">1 · Empty space ratio (Art. 24)</h2>
+    <p class="sub" data-i18n="pw.space.sub">Measure the outside of the shipping box and the outside of what is inside it. Centimetres, anything consistent.</p>
+    <div class="calc-wrap">
+      <div class="card calc-card">
+        <h2 data-i18n="pw.f.outer.h">Outer packaging</h2>
+        <p class="calc-sub" data-i18n="pw.f.outer.sub">Grouped, transport or e-commerce packaging — the box you fill.</p>
+        <div class="fgrid">
+          <div class="field"><label for="oL" data-i18n="pw.f.len">Length</label><div class="input-row"><input id="oL" type="number" inputmode="decimal" min="0" step="0.5" value="40"><span class="unit">cm</span></div></div>
+          <div class="field"><label for="oW" data-i18n="pw.f.wid">Width</label><div class="input-row"><input id="oW" type="number" inputmode="decimal" min="0" step="0.5" value="30"><span class="unit">cm</span></div></div>
+          <div class="field"><label for="oH" data-i18n="pw.f.hei">Height</label><div class="input-row"><input id="oH" type="number" inputmode="decimal" min="0" step="0.5" value="20"><span class="unit">cm</span></div></div>
+          <div class="field"><label for="oWall" data-i18n="pw.f.wall">Wall thickness (optional)</label><div class="input-row"><input id="oWall" type="number" inputmode="decimal" min="0" step="0.1" value="0"><span class="unit">cm</span></div></div>
+        </div>
+        <h2 style="margin-top:14px" data-i18n="pw.f.inner.h">Sales packaging inside</h2>
+        <p class="calc-sub" data-i18n="pw.f.inner.sub">The retail pack of the product as it reaches the buyer. If you ship the product in its own retail pack with no outer box, tick the exemption below.</p>
+        <div class="fgrid">
+          <div class="field"><label for="iL" data-i18n="pw.f.len">Length</label><div class="input-row"><input id="iL" type="number" inputmode="decimal" min="0" step="0.5" value="24"><span class="unit">cm</span></div></div>
+          <div class="field"><label for="iW" data-i18n="pw.f.wid">Width</label><div class="input-row"><input id="iW" type="number" inputmode="decimal" min="0" step="0.5" value="16"><span class="unit">cm</span></div></div>
+          <div class="field"><label for="iH" data-i18n="pw.f.hei">Height</label><div class="input-row"><input id="iH" type="number" inputmode="decimal" min="0" step="0.5" value="10"><span class="unit">cm</span></div></div>
+          <div class="field"><label for="qty" data-i18n="pw.f.qty">Units inside</label><div class="input-row"><input id="qty" type="number" inputmode="numeric" min="1" step="1" value="1"><span class="unit">×</span></div></div>
+        </div>
+        <label class="check" style="margin-top:10px">
+          <input type="checkbox" id="exempt">
+          <span data-i18n-html="pw.f.exempt">Sales packaging used as e-commerce packaging, or reusable packaging in a re-use system — exempt from the 50 % cap (Art. 24(5)), but not from minimisation under Art. 10.</span>
+        </label>
+        <div class="adv" style="border-top:0;padding-top:0">
+          <details class="adv"><summary data-i18n="pw.f.adv">The sales-packaging rule, from 12 February 2028</summary>
+            <div class="fgrid" style="margin-top:8px">
+              <div class="field"><label for="pL" data-i18n="pw.f.prod.len">Product length</label><div class="input-row"><input id="pL" type="number" inputmode="decimal" min="0" step="0.5" value="22"><span class="unit">cm</span></div></div>
+              <div class="field"><label for="pW" data-i18n="pw.f.prod.wid">Product width</label><div class="input-row"><input id="pW" type="number" inputmode="decimal" min="0" step="0.5" value="14"><span class="unit">cm</span></div></div>
+              <div class="field"><label for="pH" data-i18n="pw.f.prod.hei">Product height</label><div class="input-row"><input id="pH" type="number" inputmode="decimal" min="0" step="0.5" value="8"><span class="unit">cm</span></div></div>
+            </div>
+            <p class="field-note" data-i18n="pw.f.prod.note">Article 24(4) sets no percentage for sales packaging. It asks that empty space be reduced to the minimum the packaging function needs, including product protection. This figure shows how much of the retail pack is air.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="card calc-card" id="resultCard">
+        <h2 data-i18n="pw.res.h2">2 · The verdict</h2>
+        <div class="calc-wrap" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:2px">
+          <div>
+            <div style="font-size:11.5px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;color:var(--sub)" data-i18n="pw.res.ratio">Empty space ratio</div>
+            <div class="big" id="ratio" style="font-size:34px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums">—</div>
+          </div>
+          <div>
+            <div style="font-size:11.5px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;color:var(--sub)" data-i18n="pw.res.status">Against the 50 % cap</div>
+            <div id="verdict" class="badge info" style="margin-top:6px;font-size:13px">—</div>
+          </div>
+        </div>
+        <div class="meter" style="margin:12px 0 4px"><i id="bar"></i></div>
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub)"><span>0 %</span><span>50 %</span><span>100 %</span></div>
+        <dl class="kv" style="margin-top:14px">
+          <dt data-i18n="pw.res.k1">Outer volume</dt><dd id="kOuter">—</dd>
+          <dt data-i18n="pw.res.k2">Sales packaging volume</dt><dd id="kInner">—</dd>
+          <dt data-i18n="pw.res.k3">Empty space</dt><dd id="kEmpty">—</dd>
+          <dt data-i18n="pw.res.k4">Largest sales volume that passes</dt><dd id="kMax">—</dd>
+          <dt data-i18n="pw.res.k5">Sales packaging fill</dt><dd id="kFill">—</dd>
+        </dl>
+        <div id="boxHint" class="field-note" style="margin-top:12px"></div>
+        <ul class="ctl" id="checks" aria-live="polite"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 data-i18n="pw.epr.h2">3 · Which register do you owe?</h2>
+    <p class="sub" data-i18n="pw.epr.sub">Producers register in each Member State where they first make packaging available, and appoint an authorised representative where they are not established (Art. 45). The national EPR registers still do the work.</p>
+    <div class="card calc-card">
+      <div class="calc-wrap" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:0">
+        <div>
+          <div class="field">
+            <label for="ctry" data-i18n="pw.f.ctry">Member State of first making available</label>
+            <div class="input-row"><select id="ctry"></select></div>
+          </div>
+          <label class="check"><input type="checkbox" id="estab"><span data-i18n="pw.f.estab">We are established in that Member State</span></label>
+          <label class="check"><input type="checkbox" id="micro"><span data-i18n-html="pw.f.micro">Micro-enterprise (under 10 staff, turnover or balance sheet ≤ €2 million)</span></label>
+        </div>
+        <div>
+          <div id="eprOut" class="answer" style="margin:0;padding:12px 14px;display:block">
+            <div class="txt" id="eprTxt" style="font-size:13.5px">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="field" style="margin-top:14px">
+        <label for="filter" data-i18n="pw.f.filter">Filter the table</label>
+        <div class="input-row"><input id="filter" type="search" autocomplete="off" data-i18n-ph="pw.f.filter.ph" placeholder="country, register or scheme"></div>
+      </div>
+      <div class="tbl-wrap" style="margin-top:8px;max-height:520px;overflow:auto">
+        <table class="tbl" id="eprTable">
+          <thead><tr>
+            <th data-i18n="pw.t.ctry">Country</th>
+            <th data-i18n="pw.t.reg">Register / authority</th>
+            <th data-i18n="pw.t.pro">Scheme (PRO)</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="field-note" style="margin-top:10px" data-i18n="pw.t.note">The register of producers under Article 44 of the PPWR is not in place yet: the implementing act on the registration procedure is still pending and the registers must be set up 18 months after it. Until then the national EPR registers below continue, adapted to the PPWR. Names change; confirm the current step with the scheme or the authority before you file.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 data-i18n="pw.time.h2">What applies when</h2>
+    <p class="sub" data-i18n="pw.time.sub">The regulation has applied since 12 August 2026. Most of what people fear is 2030.</p>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th data-i18n="pw.t.date">Date</th><th data-i18n="pw.t.what">What applies</th><th data-i18n="pw.t.src">Source</th></tr></thead>
+        <tbody>
+          <tr><td>12 Aug 2026</td><td data-i18n="pw.t.r1">The regulation applies: substances of concern including PFAS limits, declaration of conformity and technical documentation, producer registration in the national registers</td><td>Art. 5, Art. 71</td></tr>
+          <tr><td>12 Feb 2028</td><td data-i18n="pw.t.r2">Empty space in sales packaging reduced to the minimum necessary; Commission methodology for the empty space ratio due</td><td>Art. 24(2), 24(4)</td></tr>
+          <tr><td>12 Aug 2028</td><td data-i18n="pw.t.r3">Harmonised sorting label and QR code on packaging</td><td>Art. 12</td></tr>
+          <tr><td>1 Oct 2028</td><td data-i18n="pw.t.r4">Deposit and return systems for plastic bottles and metal cans up to 3 litres</td><td>Art. 50</td></tr>
+          <tr><td>1 Jan 2030</td><td data-i18n="pw.t.r5">50 % empty space cap, recyclability grades A–C, recycled content targets, minimisation, Annex V format bans, re-use targets</td><td>Art. 6, 7, 10, 24, 25, 29</td></tr>
+          <tr><td>1 Jan 2038</td><td data-i18n="pw.t.r6">Packaging must be recyclable at scale</td><td>Art. 6(5)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section prose">
+    <h2 data-i18n="pw.why.h2">Two numbers everyone gets wrong</h2>
+    <p data-i18n="pw.why.p1">The first is 40 %. Trade press and packaging suppliers spent 2025 and 2026 quoting a 40 % empty space limit applying from August 2026. Regulation (EU) 2025/40 contains neither: Article 24(1) sets 50 %, and it applies from 1 January 2030 or three years after the implementing act on the calculation method, whichever is later. The act is due by 12 February 2028, so a delay moves the date, never forward.</p>
+    <p data-i18n="pw.why.p2">The second is what "empty space" measures. It is not the gap between the product and the cardboard: Article 24(3) compares the total volume of the outer packaging with the volume of the sales packaging inside. That is why paper void fill, air cushions and foam chips count as empty — they fill the box, not the definition. A seller shipping the product in its own retail packaging, with no outer carton, is exempt from the cap by Article 24(5), though Article 10 minimisation still applies.</p>
+    <p class="small" data-i18n="pw.why.small">Trade Lab is independent and not affiliated with the European Commission. The regulation and your national authority prevail; this tool is a screening aid, not a conformity assessment.</p>
+  </section>
+
+  <section class="section">
+    <h2 data-i18n="pw.faq.h2">Questions that come up first</h2>
+    <details class="adv"><summary data-i18n="pw.q1">Do I have to change my boxes now?</summary><p class="field-note" data-i18n="pw.a1">Not because of the 50 % cap. Between now and the end of 2029 the old minimisation standard still applies; the new cap is a 2030 obligation. Starting now is cheaper, because carton ranges and packing stations are the slowest thing to change.</p></details>
+    <details class="adv"><summary data-i18n="pw.q2">I am a small seller shipping from outside the EU. Does this apply to me?</summary><p class="field-note" data-i18n="pw.a2">Yes. A producer that is not established in a Member State where it makes packaging available must appoint an authorised representative there by written mandate. Marketplaces and fulfilment operators also carry obligations, so the first question is who is the producer for each parcel.</p></details>
+    <details class="adv"><summary data-i18n="pw.q3">Is my marketplace already handling EPR for me?</summary><p class="field-note" data-i18n="pw.a3">Sometimes, and the marketplace will say so in its seller terms. A scheme registration in your own name is still the safe default: the obligation sits with the producer, and a marketplace stopping the service does not move it back.</p></details>
+    <details class="adv"><summary data-i18n="pw.q4">What is counted as e-commerce packaging?</summary><p class="field-note" data-i18n="pw.a4">Packaging used for online sales to the final user, including the delivery box. If you add a shipping carton around a retail box, the carton is e-commerce packaging and the 50 % cap applies to it.</p></details>
+  </section>
+
+  <section class="section prose">
+    <h2 data-i18n="common.source">Sources</h2>
+    <ul style="font-size:13.6px">
+      <li><a href="https://eur-lex.europa.eu/eli/reg/2025/40/oj" target="_blank" rel="noopener">Regulation (EU) 2025/40</a> — Art. 10, Art. 24, Art. 44, Art. 45, Art. 71</li>
+      <li><a href="https://environment.ec.europa.eu/news/new-eu-rules-packaging-enter-application-2026-08-11_en" target="_blank" rel="noopener">European Commission — new EU rules on packaging enter into application (11 August 2026)</a></li>
+      <li><a href="https://green-forum.ec.europa.eu/green-business/packaging-and-packaging-waste-regulation-implementation/extended-producer-responsibility-obligations-eu-member-states-and-eea-countries-packaging-waste_en" target="_blank" rel="noopener">European Commission — EPR obligations in Member States (packaging waste)</a></li>
+    </ul>
+    <p class="small" data-i18n="pw.src.note">Rules checked 4 December 2026. National register names checked December 2026.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4 data-i18n="common.foot.tools">This site</h4>
+        <ul>
+          <li><a href="cbam-calculator.html" data-i18n="common.foot.cbam">CBAM calculator</a></li>
+          <li><a href="eudr-geojson-validator.html" data-i18n="common.foot.eudr">EUDR GeoJSON checker</a></li>
+          <li><a href="battery-dpp-generator.html" data-i18n="common.foot.bd">Battery passport builder</a></li>
+          <li><a href="cra-sbom-generator.html" data-i18n="common.foot.cr">CRA SBOM generator</a></li>
+          <li><a href="ppwr-packaging-checker.html" data-i18n="common.foot.pw">PPWR packaging checker</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/privacy.html">Privacy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="common.foot.others">Other free tools</h4>
+        <ul>
+          <li><a href="https://jwrkh0943-ctrl.github.io/">Tools Lab (hub)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/de-rechner/" hreflang="de">Rechenwerk (DE)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/fr-calc/" hreflang="fr">Chiffre Lab (FR)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/b2b-calc/">B2B Calc Lab</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="common.source">Sources</h4>
+        <ul>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2025/40/oj" target="_blank" rel="noopener">Regulation (EU) 2025/40</a></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2023/1542/oj" target="_blank" rel="noopener">Regulation (EU) 2023/1542</a></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj" target="_blank" rel="noopener">Regulation (EU) 2024/2847</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-note" data-i18n="common.foot.legal">Trade Lab is an independent tool, not a law firm, customs broker or consultancy. Figures are estimates for budgeting and screening; the legal text and your national competent authority prevail.</p>
+    <p class="legal" data-i18n="common.foot.rights">© 2026 Trade Lab · Rules checked December 2026</p>
+  </div>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="i18n-extra.js"></script>
+<script>
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  var T = function (k, v) { return (window.I18N ? window.I18N.t(k, v) : k); };
+  var LOCALE = function () { return (window.I18N && window.I18N.lang) || 'en'; };
+  function n(v, d) {
+    try { return new Intl.NumberFormat(LOCALE(), { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }).format(v); }
+    catch (e) { return String(v); }
+  }
+
+  /* ---------------- 27 national EPR setups (checked Dec 2026) ---------------- */
+  var EPR = [
+    { c: 'AT', en: 'Austria', reg: 'EDM register (Umweltbundesamt)', pro: 'ARA · Interzero', url: 'https://www.ara.at/' },
+    { c: 'BE', en: 'Belgium', reg: 'Interregional Packaging Commission (IVCIE)', pro: 'Fost Plus (household) · Valipac (industrial)', url: 'https://www.fostplus.be/' },
+    { c: 'BG', en: 'Bulgaria', reg: 'Executive Environment Agency (public register)', pro: 'ECOPACK', url: 'https://www.ecopack.bg/' },
+    { c: 'HR', en: 'Croatia', reg: 'FZOEU — RPPO register', pro: 'Eko-Ozra', url: 'https://www.fzoeu.hr/' },
+    { c: 'CY', en: 'Cyprus', reg: 'Department of Environment', pro: 'Green Dot Cyprus', url: 'https://www.greendot.com.cy/' },
+    { c: 'CZ', en: 'Czechia', reg: 'Ministry of the Environment — list of producers', pro: 'EKO-KOM', url: 'https://www.ekokom.cz/' },
+    { c: 'DK', en: 'Denmark', reg: 'Producentansvarsregistret (DPA)', pro: 'Dansk Producentansvar', url: 'https://dpa.dk/' },
+    { c: 'EE', en: 'Estonia', reg: 'Environmental Board — PAKIS', pro: 'ETO · TVO · Eesti Pakendiringlus', url: 'https://eto.ee/' },
+    { c: 'FI', en: 'Finland', reg: 'Producer register (Lupa- ja valvontavirasto)', pro: 'RINKI · Suomen Pakkaustuottajat', url: 'https://www.rinki.fi/' },
+    { c: 'FR', en: 'France', reg: 'ADEME — SYDEREP, unique identifier (IDU)', pro: 'Citeo · Adelphe · Léko', url: 'https://www.citeo.com/' },
+    { c: 'DE', en: 'Germany', reg: 'ZSVR — LUCID register', pro: 'Dual systems (Der Grüne Punkt and others)', url: 'https://www.verpackungsregister.org/' },
+    { c: 'EL', en: 'Greece', reg: 'EOAN — EMPA producers register', pro: 'HERRCO', url: 'https://www.herrco.gr/' },
+    { c: 'HU', en: 'Hungary', reg: 'MOHU partner portal (NWMA)', pro: 'MOHU', url: 'https://mohu.hu/' },
+    { c: 'IE', en: 'Ireland', reg: 'Repak approved body, EPA oversight', pro: 'Repak', url: 'https://repak.ie/' },
+    { c: 'IT', en: 'Italy', reg: 'CONAI and MASE', pro: 'CONAI (COREPLA, COMIECO, COREVE, RICREA, CIAL, RILEGNO)', url: 'https://www.conai.org/' },
+    { c: 'LV', en: 'Latvia', reg: 'State Environmental Service (VVD)', pro: 'Latvijas Zaļais punkts', url: 'https://www.zalais.lv/' },
+    { c: 'LT', en: 'Lithuania', reg: 'GPAIS register', pro: 'Žaliasis taškas', url: 'https://www.zaliasistaskas.lt/' },
+    { c: 'LU', en: 'Luxembourg', reg: "Administration de l'environnement (AEV)", pro: 'Valorlux', url: 'https://www.valorlux.lu/' },
+    { c: 'MT', en: 'Malta', reg: 'Environment and Resources Authority (ERA)', pro: 'GreenPak · Green MT', url: 'https://www.greenpak.com.mt/' },
+    { c: 'NL', en: 'Netherlands', reg: 'Afvalfonds Verpakkingen / Verpact, ILT enforcement', pro: 'Verpact', url: 'https://www.verpact.nl/' },
+    { c: 'PL', en: 'Poland', reg: 'BDO register (marshal of the voivodeship)', pro: 'Rekopol and other PROs', url: 'https://bdo.mos.gov.pl/' },
+    { c: 'PT', en: 'Portugal', reg: 'SIRER via SILiAmb (APA)', pro: 'Sociedade Ponto Verde · Novo Verde', url: 'https://www.pontoverde.pt/' },
+    { c: 'RO', en: 'Romania', reg: 'Administration of the Environment Fund (AFM)', pro: 'OIREPs — FEPRA, Eco-Rom Ambalaje', url: 'https://www.afm.ro/' },
+    { c: 'SK', en: 'Slovakia', reg: 'Ministry of the Environment — register of producers', pro: 'NATUR-PACK · ENVI-PAK', url: 'https://www.envipak.sk/' },
+    { c: 'SI', en: 'Slovenia', reg: 'ARSO — producer register', pro: 'Slopak', url: 'https://www.slopak.si/' },
+    { c: 'ES', en: 'Spain', reg: 'Registro de Productores de Productos (MITECO)', pro: 'Ecoembes · Ecovidrio · ENVALORA', url: 'https://www.ecoembes.com/' },
+    { c: 'SE', en: 'Sweden', reg: 'Producentansvarsregistret (Naturvårdsverket)', pro: 'Näringslivets Producentansvar', url: 'https://npa.se/' }
+  ];
+
+  function cname(code) {
+    try {
+      var dn = new Intl.DisplayNames([LOCALE()], { type: 'region' });
+      var nm = dn.of(code);
+      if (nm && nm !== code) return nm;
+    } catch (e) { }
+    for (var i = 0; i < EPR.length; i++) if (EPR[i].c === code) return EPR[i].en;
+    return code;
+  }
+
+  function fillCountries() {
+    var sel = $('ctry');
+    EPR.forEach(function (r) {
+      var o = document.createElement('option');
+      o.value = r.c;
+      o.textContent = cname(r.c) + ' (' + r.c + ')';
+      sel.appendChild(o);
+    });
+    sel.value = 'DE';
+  }
+
+  function fillTable() {
+    var q = ($('filter').value || '').toLowerCase();
+    var tbody = document.querySelector('#eprTable tbody');
+    tbody.innerHTML = '';
+    EPR.forEach(function (r) {
+      var name = cname(r.c);
+      var hay = (name + ' ' + r.en + ' ' + r.c + ' ' + r.reg + ' ' + r.pro).toLowerCase();
+      if (q && hay.indexOf(q) === -1) return;
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + name + ' <span style="color:var(--sub);font-weight:500">' + r.c + '</span></td>' +
+        '<td>' + r.reg + '</td>' +
+        '<td><a href="' + r.url + '" target="_blank" rel="noopener">' + r.pro + '</a></td>';
+      tbody.appendChild(tr);
+    });
+  }
+
+  /* ---------------- empty space ---------------- */
+  function vol(l, w, h) { return Math.max(0, l) * Math.max(0, w) * Math.max(0, h); }
+
+  function calc() {
+    var oL = +$('oL').value || 0, oW = +$('oW').value || 0, oH = +$('oH').value || 0, wall = +$('oWall').value || 0;
+    var iL = +$('iL').value || 0, iW = +$('iW').value || 0, iH = +$('iH').value || 0, qty = Math.max(1, +$('qty').value || 1);
+    var outer = vol(oL, oW, oH);
+    var inner = vol(iL, iW, iH) * qty;
+    var innerNet = vol(Math.max(0, iL - 2 * wall), Math.max(0, iW - 2 * wall), Math.max(0, iH - 2 * wall)) * qty;
+    var empty = Math.max(0, outer - innerNet);
+    var ratio = outer > 0 ? empty / outer * 100 : 0;
+    var maxInner = outer / 2;
+    var exempt = $('exempt').checked;
+
+    $('quickRatio').textContent = n(ratio, 1) + ' %';
+    $('ratio').textContent = n(ratio, 1) + ' %';
+    $('kOuter').textContent = n(outer / 1000, 2) + ' L · ' + n(outer, 0) + ' cm³';
+    $('kInner').textContent = n(innerNet / 1000, 2) + ' L · ' + n(innerNet, 0) + ' cm³';
+    $('kEmpty').textContent = n(empty / 1000, 2) + ' L · ' + n(empty, 0) + ' cm³';
+    $('kMax').textContent = n(maxInner / 1000, 2) + ' L';
+
+    var pL = +$('pL').value || 0, pW = +$('pW').value || 0, pH = +$('pH').value || 0;
+    var prod = vol(pL, pW, pH), sales = vol(iL, iW, iH);
+    var fill = sales > 0 ? Math.min(100, prod / sales * 100) : 0;
+    $('kFill').textContent = sales > 0 ? n(fill, 1) + ' %' : '—';
+
+    var v = $('verdict');
+    if (exempt) {
+      v.className = 'badge info'; v.textContent = T('pw.v.exempt');
+    } else if (ratio > 50) {
+      v.className = 'badge bad'; v.textContent = T('pw.v.fail', { n: n(ratio - 50, 1) });
+    } else {
+      v.className = 'badge good'; v.textContent = T('pw.v.pass');
+    }
+    $('bar').style.width = Math.max(2, Math.min(100, ratio)) + '%';
+    $('bar').style.background = exempt ? 'var(--sub)' : (ratio > 50 ? 'var(--bad)' : 'var(--good)');
+
+    /* a box of the same footprint but a shorter height that would pass */
+    var foot = oL * oW;
+    var neededH = foot > 0 ? maxInner / foot : 0;
+    if (exempt) $('boxHint').textContent = T('pw.hint.exempt');
+    else if (ratio > 50 && neededH > 0) $('boxHint').textContent = T('pw.hint.shrink', { h: n(neededH, 1), l: n(oL, 1), w: n(oW, 1) });
+    else $('boxHint').textContent = T('pw.hint.ok', { n: n(50 - ratio, 1) });
+
+    var list = [];
+    function add(s, t) { list.push({ s: s, t: t }); }
+    add(outer > 0 ? 'ok' : 'err', T('pw.chk.outer'));
+    add(innerNet > 0 ? 'ok' : 'err', T('pw.chk.inner'));
+    if (innerNet > outer) add('warn', T('pw.chk.overflow'));
+    if (ratio > 50 && !exempt) add('err', T('pw.chk.cap'));
+    else if (!exempt) add('ok', T('pw.chk.within'));
+    if (exempt) add('warn', T('pw.chk.exempt'));
+    if (oWall > 0) add('ok', T('pw.chk.wall'));
+    else add('warn', T('pw.chk.nowall'));
+    if (fill > 0 && fill < 70) add('warn', T('pw.chk.fill', { n: n(100 - fill, 1) }));
+    var ul = $('checks'); ul.innerHTML = '';
+    list.forEach(function (i) { var li = document.createElement('li'); li.className = i.s; li.textContent = i.t; ul.appendChild(li); });
+  }
+
+  function epr() {
+    var c = $('ctry').value;
+    var row = null;
+    EPR.forEach(function (r) { if (r.c === c) row = r; });
+    if (!row) return;
+    var established = $('estab').checked, micro = $('micro').checked;
+    var html = '<b>' + cname(row.c) + '</b><br>' + T('pw.epr.reg') + ': ' + row.reg + '<br>' + T('pw.epr.pro') + ': ' + row.pro + '<br><br>';
+    html += '<b>' + T('pw.epr.need') + '</b><br>';
+    html += established ? T('pw.epr.est') : T('pw.epr.rep');
+    html += '<br><br>' + (micro ? T('pw.epr.micro') : T('pw.epr.nonmicro'));
+    $('eprTxt').innerHTML = html;
+    var tbody = document.querySelector('#eprTable tbody');
+    Array.prototype.forEach.call(tbody.querySelectorAll('tr'), function (tr) {
+      tr.style.background = tr.textContent.indexOf(' ' + row.c) > -1 ? 'var(--brand-soft)' : '';
+    });
+  }
+
+  ['oL', 'oW', 'oH', 'oWall', 'iL', 'iW', 'iH', 'qty', 'exempt', 'pL', 'pW', 'pH'].forEach(function (id) {
+    var el = $(id);
+    el.addEventListener('input', calc);
+    el.addEventListener('change', calc);
+  });
+  ['ctry', 'estab', 'micro'].forEach(function (id) {
+    var el = $(id);
+    el.addEventListener('change', epr);
+  });
+  $('filter').addEventListener('input', fillTable);
+
+  window.__saveState = function () {
+    try {
+      var s = {};
+      ['oL', 'oW', 'oH', 'oWall', 'iL', 'iW', 'iH', 'qty', 'pL', 'pW', 'pH', 'ctry'].forEach(function (id) { s[id] = $(id).value; });
+      s.exempt = $('exempt').checked; s.estab = $('estab').checked; s.micro = $('micro').checked;
+      sessionStorage.setItem('tl.pw', JSON.stringify(s));
+    } catch (e) { }
+  };
+
+  var first = true;
+  function relabel() {
+    if (window.I18N) window.I18N.apply(document);
+    if (first) { fillCountries(); first = false; }
+    fillTable(); calc(); epr();
+  }
+  (function start() {
+    try {
+      var raw = sessionStorage.getItem('tl.pw');
+      if (raw) {
+        var s = JSON.parse(raw);
+        Object.keys(s).forEach(function (k) {
+          var el = $(k); if (!el) return;
+          if (el.type === 'checkbox') el.checked = !!s[k]; else el.value = s[k];
+        });
+      }
+    } catch (e) { }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', relabel);
+    else relabel();
+  })();
+})();
+</script>
+<script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+<script>
+(function () {
+  function loadRS() {
+    var s = document.createElement('script');
+    s.src = 'https://jwrkh0943-ctrl.github.io/report-share.js';
+    s.setAttribute('data-report-target', '#resultCard');
+    s.setAttribute('data-cta-href', 'https://jwrkh0943-ctrl.github.io/eu-trade-calc/');
+    s.setAttribute('data-cta-label', 'CBAM & EUDR batch kit');
+    s.setAttribute('data-cta-note', 'Annual import workbook + templates');
+    s.setAttribute('data-lang', (window.I18N && window.I18N.lang) || 'en');
+    document.body.appendChild(s);
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', loadRS); } else { loadRS(); }
+})();
+</script>
+</body>
+</html>

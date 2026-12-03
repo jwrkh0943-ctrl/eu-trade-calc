@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-page="cr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EU CRA SBOM generator — package.json and requirements.txt to CycloneDX</title>
+<meta name="description" content="Free CRA SBOM generator for small teams: paste package.json, package-lock.json, requirements.txt, pyproject.toml, composer.json or go.mod and get a CycloneDX 1.6 and SPDX 2.3 software bill of materials in your browser. Annex I Part II(1) from 11 December 2027.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/cra-sbom-generator.html">
+<link rel="alternate" hreflang="en" href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/cra-sbom-generator.html?lang=en">
+<link rel="alternate" hreflang="de" href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/cra-sbom-generator.html?lang=de">
+<link rel="alternate" hreflang="fr" href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/cra-sbom-generator.html?lang=fr">
+<link rel="alternate" hreflang="es" href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/cra-sbom-generator.html?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/cra-sbom-generator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<meta name="theme-color" content="#12356b">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Trade Lab">
+<meta property="og:title" content="EU CRA SBOM generator — manifest in, CycloneDX out">
+<meta property="og:description" content="The Cyber Resilience Act asks for a machine-readable software bill of materials covering at least your top-level dependencies. Build one here, free, without uploading code.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/eu-trade-calc/cra-sbom-generator.html">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312356b'/%3E%3Ctext x='32' y='45' font-size='26' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3ESB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"EU CRA SBOM generator","url":"https://jwrkh0943-ctrl.github.io/eu-trade-calc/cra-sbom-generator.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any browser","browserRequirements":"JavaScript required","inLanguage":["en","de","fr","es"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Converts npm, pip, Composer and Go manifests into a CycloneDX 1.6 and SPDX 2.3 software bill of materials in the browser, for the software bill of materials required by Annex I, Part II, point (1) of Regulation (EU) 2024/2847.","featureList":["package.json, package-lock.json, requirements.txt, pyproject.toml, composer.json and go.mod parsing","CycloneDX 1.6 JSON and SPDX 2.3 JSON output","purl generation per ecosystem","Direct versus transitive coverage report","Nothing uploaded: files are read locally"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"When does the CRA SBOM requirement apply?","acceptedAnswer":{"@type":"Answer","text":"Annex I, Part II, point (1) applies from 11 December 2027, when the regulation becomes fully applicable. The Article 14 duty to report actively exploited vulnerabilities has applied since 11 September 2026 — it is a separate obligation and does not bring the SBOM forward."}},
+{"@type":"Question","name":"Does the SBOM have to cover every transitive dependency?","acceptedAnswer":{"@type":"Answer","text":"No. The legal floor is the top-level dependencies of the product, in a commonly used and machine-readable format. Documenting more is allowed and often sensible; documenting less is not."}},
+{"@type":"Question","name":"Do I have to publish the SBOM to my users?","acceptedAnswer":{"@type":"Answer","text":"No. The mandatory route is the technical documentation a market surveillance authority can request under Article 31 and Annex VII, point 8. Annex II only requires you to say where the SBOM can be found if you choose to make it available to users."}},
+{"@type":"Question","name":"Is open-source software covered by the CRA?","acceptedAnswer":{"@type":"Answer","text":"Free and open-source software developed outside a commercial activity is outside the regulation. Once it is monetised — paid support, a hosted service, a paid product built on it — the manufacturer role and its obligations can apply. Open-source stewards have a lighter set of duties under Article 24."}}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="head-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">TL</span><span class="full" data-i18n="brand.name">Trade Lab</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="cbam-calculator.html" data-i18n="nav.cbam">CBAM calculator</a>
+      <a href="eudr-geojson-validator.html" data-i18n="nav.eudr">EUDR checker</a>
+      <a class="opt2" href="battery-dpp-generator.html" data-i18n="nav.bd">Battery passport</a>
+      <a class="opt2" href="cra-sbom-generator.html" aria-current="page" data-i18n="nav.cr">CRA SBOM</a>
+      <a class="opt2" href="ppwr-packaging-checker.html" data-i18n="nav.pw">PPWR packaging</a>
+      <a class="opt" href="https://jwrkh0943-ctrl.github.io/" data-i18n="nav.hub">All free tools</a>
+      <span class="langsw" role="group" data-i18n-aria="nav.lang" aria-label="Language">
+        <button type="button" data-setlang="en" aria-pressed="true">EN</button><button type="button" data-setlang="de" aria-pressed="false">DE</button><button type="button" data-setlang="fr" aria-pressed="false">FR</button><button type="button" data-setlang="es" aria-pressed="false">ES</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="cr.hero.eyebrow">Cyber Resilience Act · SBOM due 11 December 2027</span></span>
+    <h1 data-i18n-html="cr.hero.h1">Your dependencies, <span class="hl">in a format an authority can read</span></h1>
+    <p class="lede" data-i18n="cr.hero.lede">Annex I, Part II, point (1) of the Cyber Resilience Act asks for a software bill of materials in a commonly used, machine-readable format covering at least the top-level dependencies. Paste a manifest and get CycloneDX 1.6 and SPDX 2.3 — built in this tab, with no code uploaded anywhere.</p>
+    <div class="hero-meta">
+      <span>✓ <span data-i18n="cr.hero.m1">Six manifest formats</span></span>
+      <span>✓ <span data-i18n="cr.hero.m2">Files never leave the browser</span></span>
+      <span>✓ EN · DE · FR · ES</span>
+    </div>
+  </section>
+
+  <section class="answer" aria-live="polite">
+    <div class="big"><small data-i18n="cr.answer.label">The date that already passed</small><span>11 Sep 2026</span></div>
+    <div class="txt" data-i18n="cr.answer.text">Reporting under Article 14 has applied since 11 September 2026: an actively exploited vulnerability must be reported within 24 hours as an early warning, 72 hours for the main notification, and a final report within 14 days of a corrective measure. The SBOM itself becomes an Annex I duty on <b>11 December 2027</b>.</div>
+  </section>
+
+  <section class="section">
+    <h2 data-i18n="cr.in.h2">1 · Drop in your manifest</h2>
+    <p class="sub" data-i18n="cr.in.sub">Pick the tab that matches the file, or drop the file itself. Everything is parsed locally.</p>
+    <div class="calc-wrap">
+      <div class="card calc-card">
+        <div class="tabs" role="tablist" id="tabs">
+          <button type="button" data-kind="package.json" aria-selected="true">package.json</button>
+          <button type="button" data-kind="package-lock.json" aria-selected="false">package-lock.json</button>
+          <button type="button" data-kind="requirements.txt" aria-selected="false">requirements.txt</button>
+          <button type="button" data-kind="pyproject.toml" aria-selected="false">pyproject.toml</button>
+          <button type="button" data-kind="composer.json" aria-selected="false">composer.json</button>
+          <button type="button" data-kind="go.mod" aria-selected="false">go.mod</button>
+        </div>
+        <div class="field">
+          <label for="manifest" data-i18n="cr.f.manifest">Manifest content</label>
+          <div class="input-row" style="align-items:stretch"><textarea id="manifest" rows="9" spellcheck="false" style="font-family:var(--num);font-size:12px;padding:10px 12px" placeholder='{ "dependencies": { "express": "^4.19.2" } }'></textarea></div>
+          <div class="field-note" data-i18n="cr.f.manifest.note">Paste the file text. Nothing is uploaded; the parsing happens in this tab.</div>
+        </div>
+        <div class="actions">
+          <label class="btn btn-ghost btn-sm" for="file" style="cursor:pointer" data-i18n="cr.f.file">Choose a file</label>
+          <input id="file" type="file" accept=".json,.txt,.toml,.mod" hidden>
+          <button class="btn btn-ghost btn-sm" type="button" id="sample" data-i18n="cr.f.sample">Load a sample</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="clear" data-i18n="common.reset">Reset</button>
+        </div>
+      </div>
+
+      <div class="card calc-card">
+        <h2 data-i18n="cr.prod.h2">Product</h2>
+        <p class="calc-sub" data-i18n="cr.prod.sub">This identifies what the SBOM belongs to in your technical file.</p>
+        <div class="fgrid">
+          <div class="field">
+            <label for="pname" data-i18n="cr.f.pname">Product name</label>
+            <div class="input-row"><input id="pname" type="text" value="TradeLab Gateway" autocomplete="off"></div>
+          </div>
+          <div class="field">
+            <label for="pver" data-i18n="cr.f.pver">Version</label>
+            <div class="input-row"><input id="pver" type="text" value="1.4.0" autocomplete="off"></div>
+          </div>
+          <div class="field">
+            <label for="ptype" data-i18n="cr.f.ptype">Product type</label>
+            <div class="input-row"><select id="ptype">
+              <option value="application" data-i18n="cr.type.app">Application</option>
+              <option value="firmware" data-i18n="cr.type.fw">Firmware</option>
+              <option value="device" data-i18n="cr.type.dev">Device</option>
+              <option value="library" data-i18n="cr.type.lib">Library</option>
+            </select></div>
+          </div>
+          <div class="field">
+            <label for="supplier" data-i18n="cr.f.supplier">Manufacturer (legal name)</label>
+            <div class="input-row"><input id="supplier" type="text" value="TradeLab BV" autocomplete="off"></div>
+          </div>
+          <div class="field">
+            <label for="contact" data-i18n="cr.f.contact">Security contact</label>
+            <div class="input-row"><input id="contact" type="email" value="security@tradelab.eu" autocomplete="off"></div>
+            <div class="field-note" data-i18n="cr.f.contact.note">Where a CSIRT or a researcher reaches you. The CRA expects a coordinated vulnerability policy, and this is the address it names.</div>
+          </div>
+          <div class="field">
+            <label for="market" data-i18n="cr.f.market">Placed on the market</label>
+            <div class="input-row"><input id="market" type="date" value="2026-12-04"></div>
+            <div class="field-note" data-i18n="cr.f.market.note">Support period runs at least 5 years from here unless the expected use time is shorter (Art. 13(8)).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 data-i18n="cr.res.h2">2 · What the SBOM says</h2>
+    <div class="calc-wrap" style="grid-template-columns:minmax(0,1fr) minmax(0,320px)">
+      <div class="card calc-card" id="resultCard">
+        <div class="calc-wrap" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:0">
+          <div><div style="font-size:11.5px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;color:var(--sub)" data-i18n="cr.res.k1">Components</div><div class="big" style="font-size:26px;font-weight:800;font-variant-numeric:tabular-nums" id="nComp">0</div></div>
+          <div><div style="font-size:11.5px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;color:var(--sub)" data-i18n="cr.res.k2">Direct</div><div class="big" style="font-size:26px;font-weight:800;font-variant-numeric:tabular-nums" id="nDirect">0</div></div>
+          <div><div style="font-size:11.5px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;color:var(--sub)" data-i18n="cr.res.k3">Support until</div><div class="big" style="font-size:26px;font-weight:800;font-variant-numeric:tabular-nums" id="support">—</div></div>
+        </div>
+        <ul class="ctl" id="checks" aria-live="polite"></ul>
+        <div class="tabs" style="margin-top:14px" role="tablist" id="outTabs">
+          <button type="button" data-out="cdx" aria-selected="true">CycloneDX 1.6</button>
+          <button type="button" data-out="spdx" aria-selected="false">SPDX 2.3</button>
+          <button type="button" data-out="table" aria-selected="false" data-i18n="cr.out.table">Component table</button>
+        </div>
+        <pre class="out" id="output">{}</pre>
+        <div class="actions">
+          <button class="btn btn-primary btn-sm" id="copyOut" type="button" data-i18n="common.copy">Copy result</button>
+          <button class="btn btn-ghost btn-sm" id="dlOut" type="button" data-i18n="cr.res.dl">Download</button>
+        </div>
+      </div>
+
+      <div class="card calc-card">
+        <h3 style="font-size:15px;margin-bottom:8px" data-i18n="cr.min.h2">The legal minimum</h3>
+        <p class="field-note" data-i18n="cr.min.p1">Annex I, Part II, point (1): identify and document components and vulnerabilities, "including by drawing up a software bill of materials in a commonly used and machine-readable format covering at the very least the top-level dependencies".</p>
+        <ul class="ctl" style="margin-top:8px">
+          <li class="ok" data-i18n="cr.min.li1">Machine-readable format — CycloneDX or SPDX both qualify</li>
+          <li class="ok" data-i18n="cr.min.li2">Top-level dependencies covered</li>
+          <li class="warn" data-i18n="cr.min.li3">Vulnerabilities documented separately from the SBOM</li>
+          <li class="warn" data-i18n="cr.min.li4">Reachability and known exploits are not required by the text</li>
+        </ul>
+        <p class="field-note" style="margin-top:10px" data-i18n="cr.min.p2">The SBOM is not automatically public. It belongs in the technical documentation a market surveillance authority can request (Art. 31, Annex VII point 8). If you do publish it, Annex II asks you to say where.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 data-i18n="cr.time.h2">The four dates that matter</h2>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th data-i18n="cr.t.date">Date</th><th data-i18n="cr.t.what">What applies</th><th data-i18n="cr.t.src">Source</th></tr></thead>
+        <tbody>
+          <tr><td>10 Dec 2024</td><td data-i18n="cr.t.r1">The regulation enters into force</td><td>Art. 71(1)</td></tr>
+          <tr><td>11 Jun 2026</td><td data-i18n="cr.t.r2">Chapter IV: notified bodies and conformity assessment bodies</td><td>Art. 71(2)</td></tr>
+          <tr><td>11 Sep 2026</td><td data-i18n="cr.t.r3">Article 14 reporting: 24 h early warning, 72 h notification, final report — through the ENISA single reporting platform</td><td>Art. 14, Art. 16</td></tr>
+          <tr><td>11 Dec 2027</td><td data-i18n="cr.t.r4">Full application: essential requirements, vulnerability handling including the SBOM, CE marking and the technical file</td><td>Art. 71(2), Annex I</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section prose">
+    <h2 data-i18n="cr.why.h2">Why an SBOM is a filing problem before it is a security problem</h2>
+    <p data-i18n="cr.why.p1">A market surveillance authority asking for your technical file under Article 31 is not asking for a security programme. It is asking for a document that lists what is inside the product. Most small teams already have that list, spread across a lockfile, a requirements file and someone's memory, in four formats and no versions. The work is not inventing an answer — it is producing one document that survives being read by someone else, in a format that a tool can open.</p>
+    <p data-i18n="cr.why.p2">The trap is the support period. Article 13(8) sets it at at least five years from placing on the market, or the expected use time when that is shorter, and free security updates must cover it. An SBOM built today for a product you will stop patching in 2029 is not a compliant document, it is evidence. Decide the date before you generate the file.</p>
+    <p class="small" data-i18n="cr.why.small">Trade Lab is independent and not affiliated with the European Commission or ENISA. The regulation and your notified body prevail; this tool is not a conformity assessment.</p>
+  </section>
+
+  <section class="section">
+    <h2 data-i18n="cr.faq.h2">Practical questions</h2>
+    <details class="adv"><summary data-i18n="cr.q1">Do I really only need top-level dependencies?</summary><p class="field-note" data-i18n="cr.a1">The text says "at the very least the top-level dependencies", so that is the floor. Technical guidance often expects the resolved tree, and a lockfile gives it to you for free — the tab for package-lock.json does exactly that.</p></details>
+    <details class="adv"><summary data-i18n="cr.q2">Which format should I pick, CycloneDX or SPDX?</summary><p class="field-note" data-i18n="cr.a2">Both are commonly used and machine-readable. CycloneDX is smaller and carries vulnerability and service entries natively; SPDX has a longer history in licensing. Produce one, keep it in the technical file, and regenerate it at every release.</p></details>
+    <details class="adv"><summary data-i18n="cr.q3">Does this tool check my licences?</summary><p class="field-note" data-i18n="cr.a3">No. The output states NOASSERTION for licences, which is honest: an SBOM that guesses a licence is worse than one that says it does not know. Licence scanning is a separate job with a separate tool.</p></details>
+    <details class="adv"><summary data-i18n="cr.q4">What is missing from this SBOM?</summary><p class="field-note" data-i18n="cr.a4">Hashes, if your lockfile has none; the resolved dependency graph, if you pasted a package.json; and system packages, if your product ships an operating system image. Add those from your build, not by hand.</p></details>
+  </section>
+
+  <section class="section prose">
+    <h2 data-i18n="common.source">Sources</h2>
+    <ul style="font-size:13.6px">
+      <li><a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj" target="_blank" rel="noopener">Regulation (EU) 2024/2847</a> — Art. 13(8), Art. 14, Art. 16, Art. 31, Art. 71, Annex I Part II(1), Annex II, Annex VII</li>
+      <li><a href="https://digital-strategy.ec.europa.eu/en/policies/cra-summary" target="_blank" rel="noopener">European Commission — Cyber Resilience Act summary</a></li>
+      <li><a href="https://cyclonedx.org/specification/overview/" target="_blank" rel="noopener">CycloneDX specification</a> · <a href="https://spdx.github.io/spdx-spec/v2.3/" target="_blank" rel="noopener">SPDX 2.3</a></li>
+    </ul>
+    <p class="small" data-i18n="cr.src.note">Rules checked 4 December 2026.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4 data-i18n="common.foot.tools">This site</h4>
+        <ul>
+          <li><a href="cbam-calculator.html" data-i18n="common.foot.cbam">CBAM calculator</a></li>
+          <li><a href="eudr-geojson-validator.html" data-i18n="common.foot.eudr">EUDR GeoJSON checker</a></li>
+          <li><a href="battery-dpp-generator.html" data-i18n="common.foot.bd">Battery passport builder</a></li>
+          <li><a href="cra-sbom-generator.html" data-i18n="common.foot.cr">CRA SBOM generator</a></li>
+          <li><a href="ppwr-packaging-checker.html" data-i18n="common.foot.pw">PPWR packaging checker</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/privacy.html">Privacy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="common.foot.others">Other free tools</h4>
+        <ul>
+          <li><a href="https://jwrkh0943-ctrl.github.io/">Tools Lab (hub)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/de-rechner/" hreflang="de">Rechenwerk (DE)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/fr-calc/" hreflang="fr">Chiffre Lab (FR)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/es-calc/" hreflang="es">Cifra Lab (ES)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/b2b-calc/">B2B Calc Lab</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="common.source">Sources</h4>
+        <ul>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj" target="_blank" rel="noopener">Regulation (EU) 2024/2847</a></li>
+          <li><a href="https://cyclonedx.org/specification/overview/" target="_blank" rel="noopener">CycloneDX</a></li>
+          <li><a href="https://spdx.github.io/spdx-spec/v2.3/" target="_blank" rel="noopener">SPDX 2.3</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-note" data-i18n="common.foot.legal">Trade Lab is an independent tool, not a law firm, customs broker or consultancy. Figures are estimates for budgeting and screening; the legal text and your national competent authority prevail.</p>
+    <p class="legal" data-i18n="common.foot.rights">© 2026 Trade Lab · Rules checked December 2026</p>
+  </div>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="i18n-extra.js"></script>
+<script>
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  var T = function (k, v) { return (window.I18N ? window.I18N.t(k, v) : k); };
+  var state = { kind: 'package.json', view: 'cdx', comps: [], direct: new Set() };
+
+  /* ---------------- parsers ---------------- */
+  function normVer(v) {
+    if (v === undefined || v === null) return '';
+    return String(v).trim().replace(/^[\^~>=<!\s]+/, '').replace(/\s.*$/, '');
+  }
+  function purlName(type, name) {
+    name = String(name || '');
+    if (type === 'npm' && name.charAt(0) === '@') {
+      var parts = name.slice(1).split('/');
+      return { namespace: '@' + parts[0], name: parts.slice(1).join('/') };
+    }
+    if ((type === 'composer' || type === 'golang') && name.indexOf('/') > -1) {
+      var seg = name.split('/');
+      return { namespace: seg.slice(0, -1).join('/'), name: seg[seg.length - 1] };
+    }
+    return { namespace: '', name: name };
+  }
+  function purl(type, name, version) {
+    var p = purlName(type, name);
+    var ns = p.namespace ? (type === 'npm' ? encodeURIComponent(p.namespace) : p.namespace) + '/' : '';
+    return 'pkg:' + type + '/' + ns + encodeURIComponent(p.name) + (version ? '@' + encodeURIComponent(version) : '');
+  }
+  function hexFromIntegrity(intg) {
+    var m = /^(sha512|sha384|sha256|sha1)-([A-Za-z0-9+\/=]+)/.exec(intg || '');
+    if (!m) return null;
+    try {
+      var bin = atob(m[2]), out = '';
+      for (var i = 0; i < bin.length; i++) out += ('0' + bin.charCodeAt(i).toString(16)).slice(-2);
+      return { alg: { sha512: 'SHA-512', sha384: 'SHA-384', sha256: 'SHA-256', sha1: 'SHA-1' }[m[1]], content: out.toUpperCase() };
+    } catch (e) { return null; }
+  }
+
+  function parsePackageJson(txt) {
+    var j = JSON.parse(txt), out = [], blocks = [['dependencies', 'required'], ['devDependencies', 'excluded'], ['optionalDependencies', 'optional'], ['peerDependencies', 'required']];
+    blocks.forEach(function (b) {
+      var d = j[b[0]] || {};
+      Object.keys(d).forEach(function (k) {
+        var v = normVer(d[k]);
+        out.push({ type: 'library', name: k, version: v, purl: purl('npm', k, v), scope: b[1], direct: true, eco: 'npm' });
+      });
+    });
+    return { comps: out, ok: true, note: 'direct' };
+  }
+
+  function parseLock(txt) {
+    var j = JSON.parse(txt), out = [];
+    if (j.packages) {
+      Object.keys(j.packages).forEach(function (k) {
+        if (!k) return;
+        var p = j.packages[k];
+        if (!p.version) return;
+        var name = p.name || k.replace(/^.*node_modules\//, '');
+        var c = { type: 'library', name: name, version: p.version, purl: purl('npm', name, p.version), scope: p.dev ? 'excluded' : (p.optional ? 'optional' : 'required'), direct: !/node_modules\/.*node_modules\//.test(k), eco: 'npm' };
+        var h = hexFromIntegrity(p.integrity);
+        if (h) c.hashes = [h];
+        out.push(c);
+      });
+      return { comps: out, ok: true, note: 'lock' };
+    }
+    if (j.dependencies) {
+      (function walk(deps) {
+        Object.keys(deps || {}).forEach(function (k) {
+          var d = deps[k];
+          var c = { type: 'library', name: k, version: normVer(d.version), purl: purl('npm', k, normVer(d.version)), scope: d.dev ? 'excluded' : 'required', direct: true, eco: 'npm' };
+          var h = hexFromIntegrity(d.integrity); if (h) c.hashes = [h];
+          out.push(c);
+          if (d.dependencies) walk(d.dependencies);
+        });
+      })(j.dependencies);
+      return { comps: out, ok: true, note: 'lock1' };
+    }
+    return { comps: [], ok: false, note: 'unrecognised lockfile' };
+  }
+
+  function cleanReq(line) {
+    line = line.split('#')[0].trim();
+    if (!line || line.charAt(0) === '-') return null;
+    var marker = line.split(';')[0].trim();
+    var at = marker.match(/^([A-Za-z0-9_.\-]+)(\[[^\]]*\])?\s*(.*)$/);
+    if (!at) return null;
+    var name = at[1], spec = (at[3] || '').trim(), version = '';
+    var pin = spec.match(/(?:===|==)\s*([^,\s]+)/);
+    if (pin) version = pin[1];
+    else { var ge = spec.match(/>=\s*([^,\s]+)/); version = ge ? ge[1] : normVer(spec); }
+    return { name: name, version: version };
+  }
+
+  function parseRequirements(txt) {
+    var out = [];
+    txt.split(/\r?\n/).forEach(function (l) {
+      var r = cleanReq(l);
+      if (!r) return;
+      out.push({ type: 'library', name: r.name, version: r.version, purl: purl('pypi', r.name.toLowerCase().replace(/_/g, '-'), r.version), scope: 'required', direct: true, eco: 'pypi' });
+    });
+    return { comps: out, ok: out.length > 0, note: 'direct' };
+  }
+
+  function parsePyproject(txt) {
+    var out = [], block = /\[project\][\s\S]*?dependencies\s*=\s*\[([\s\S]*?)\]/.exec(txt);
+    var push = function (s) {
+      s = String(s).trim().replace(/^["']/, '').replace(/["'],?$/, '').trim();
+      var r = cleanReq(s);
+      if (!r) return;
+      out.push({ type: 'library', name: r.name, version: r.version, purl: purl('pypi', r.name.toLowerCase().replace(/_/g, '-'), r.version), scope: 'required', direct: true, eco: 'pypi' });
+    };
+    if (block) block[1].split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).forEach(function (s) { if (s.trim()) push(s); });
+    var poetry = /\[tool\.poetry\.dependencies\]([\s\S]*?)(\n\[|$)/.exec(txt);
+    if (poetry) poetry[1].split(/\r?\n/).forEach(function (l) {
+      var m = /^([A-Za-z0-9_.\-]+)\s*=\s*(.+)$/.exec(l.trim());
+      if (!m || m[1] === 'python') return;
+      var v = normVer((m[2].match(/["']([^"']+)["']/) || [, ''])[1]);
+      out.push({ type: 'library', name: m[1], version: v, purl: purl('pypi', m[1].toLowerCase().replace(/_/g, '-'), v), scope: 'required', direct: true, eco: 'pypi' });
+    });
+    return { comps: out, ok: out.length > 0, note: 'direct' };
+  }
+
+  function parseComposer(txt) {
+    var j = JSON.parse(txt), out = [];
+    [['require', 'required'], ['require-dev', 'excluded']].forEach(function (b) {
+      var d = j[b[0]] || {};
+      Object.keys(d).forEach(function (k) {
+        if (k === 'php' || k.indexOf('ext-') === 0) return;
+        var v = normVer(d[k]);
+        out.push({ type: 'library', name: k, version: v, purl: purl('composer', k, v), scope: b[1], direct: true, eco: 'composer' });
+      });
+    });
+    return { comps: out, ok: true, note: 'direct' };
+  }
+
+  function parseGoMod(txt) {
+    var out = [];
+    function add(path, ver) {
+      if (!path || path.indexOf('// indirect') >= 0) return;
+      var v = normVer(ver);
+      out.push({ type: 'library', name: path, version: v, purl: purl('golang', path, v), scope: 'required', direct: true, eco: 'golang' });
+    }
+    var blocks = txt.match(/require\s*\(([\s\S]*?)\)/g) || [];
+    blocks.forEach(function (b) {
+      b.replace(/require\s*\(|\)/g, '').split(/\r?\n/).forEach(function (l) { var m = l.trim().split(/\s+/); if (m.length >= 2) add(m[0], m[1]); });
+    });
+    txt.replace(/^require\s+([^\s(]+)\s+([^\s]+)/gm, function (_, p, v) { add(p, v); return ''; });
+    return { comps: out, ok: out.length > 0, note: 'direct' };
+  }
+
+  function parse(kind, txt) {
+    if (!txt.trim()) return { comps: [], ok: false, note: 'empty' };
+    try {
+      if (kind === 'package.json') return parsePackageJson(txt);
+      if (kind === 'package-lock.json') return parseLock(txt);
+      if (kind === 'requirements.txt') return parseRequirements(txt);
+      if (kind === 'pyproject.toml') return parsePyproject(txt);
+      if (kind === 'composer.json') return parseComposer(txt);
+      if (kind === 'go.mod') return parseGoMod(txt);
+    } catch (e) {
+      return { comps: [], ok: false, note: 'parse', error: String(e.message || e) };
+    }
+    return { comps: [], ok: false, note: 'unknown' };
+  }
+
+  /* ---------------- output ---------------- */
+  function uuid() {
+    var b = new Uint8Array(16);
+    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(b);
+    else for (var i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256);
+    b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+    var h = Array.prototype.map.call(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+    return h.slice(0, 8) + '-' + h.slice(8, 12) + '-' + h.slice(12, 16) + '-' + h.slice(16, 20) + '-' + h.slice(20);
+  }
+
+  function supportEnd() {
+    var d = $('market').value ? new Date($('market').value) : new Date();
+    d.setFullYear(d.getFullYear() + 5);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function cdx() {
+    var comps = state.comps.map(function (c) {
+      var p = purlName(c.eco === 'npm' ? 'npm' : c.eco, c.name);
+      var o = { type: c.type, 'bom-ref': c.purl, group: p.namespace || undefined, name: p.name, version: c.version || 'NOASSERTION', purl: c.purl, scope: c.scope };
+      if (c.hashes) o.hashes = c.hashes;
+      if (!o.group) delete o.group;
+      return o;
+    });
+    var bom = {
+      bomFormat: 'CycloneDX', specVersion: '1.6', serialNumber: 'urn:uuid:' + uuid(), version: 1,
+      metadata: {
+        timestamp: new Date().toISOString(),
+        tools: { components: [{ type: 'application', name: 'Trade Lab CRA SBOM generator', version: '1.0', purl: 'pkg:generic/tradelab-cra-sbom-generator@1.0' }] },
+        component: {
+          type: $('ptype').value, 'bom-ref': purl('generic', ($('pname').value || 'product').toLowerCase().replace(/\s+/g, '-'), $('pver').value),
+          name: $('pname').value || 'product', version: $('pver').value || 'NOASSERTION',
+          supplier: { name: $('supplier').value || undefined },
+          purl: purl('generic', ($('pname').value || 'product').toLowerCase().replace(/\s+/g, '-'), $('pver').value)
+        },
+        properties: [
+          { name: 'cra:sbomScope', value: 'Annex I, Part II, point (1) — at least top-level dependencies' },
+          { name: 'cra:supportPeriodEnd', value: supportEnd() },
+          { name: 'cra:securityContact', value: $('contact').value || '' },
+          { name: 'cra:sourceManifest', value: state.kind }
+        ]
+      },
+      components: comps
+    };
+    if (!bom.metadata.component.supplier.name) delete bom.metadata.component.supplier;
+    return bom;
+  }
+
+  function spdx() {
+    var safe = function (s) { return String(s || 'product').replace(/[^A-Za-z0-9.\-]/g, '-'); };
+    var doc = {
+      spdxVersion: 'SPDX-2.3', dataLicense: 'CC0-1.0', SPDXID: 'SPDXRef-DOCUMENT',
+      name: safe($('pname').value) + '-' + safe($('pver').value),
+      documentNamespace: 'https://tradelab.eu/spdx/' + uuid(),
+      creationInfo: { created: new Date().toISOString().replace(/\.\d+Z$/, 'Z'), creators: ['Tool: Trade Lab CRA SBOM generator-1.0'], licenseListVersion: '3.25' },
+      packages: [{
+        SPDXID: 'SPDXRef-Product', name: $('pname').value || 'product', versionInfo: $('pver').value || 'NOASSERTION',
+        downloadLocation: 'NOASSERTION', filesAnalyzed: false, licenseConcluded: 'NOASSERTION', licenseDeclared: 'NOASSERTION',
+        copyrightText: 'NOASSERTION', supplier: 'Organization: ' + ($('supplier').value || 'NOASSERTION'),
+        externalRefs: [{ referenceCategory: 'PACKAGE-MANAGER', referenceType: 'purl', referenceLocator: purl('generic', ($('pname').value || 'product').toLowerCase().replace(/\s+/g, '-'), $('pver').value) }]
+      }].concat(state.comps.map(function (c, i) {
+        var ref = 'SPDXRef-Components-' + (i + 1);
+        var o = {
+          SPDXID: ref, name: c.name, versionInfo: c.version || 'NOASSERTION',
+          downloadLocation: 'NOASSERTION', filesAnalyzed: false,
+          licenseConcluded: 'NOASSERTION', licenseDeclared: 'NOASSERTION', copyrightText: 'NOASSERTION',
+          externalRefs: [{ referenceCategory: 'PACKAGE-MANAGER', referenceType: 'purl', referenceLocator: c.purl }]
+        };
+        return o;
+      })),
+      relationships: state.comps.map(function (c, i) {
+        return { spdxElementId: 'SPDXRef-Product', relationshipType: 'DEPENDS_ON', relatedSpdxElement: 'SPDXRef-Components-' + (i + 1) };
+      })
+    };
+    return doc;
+  }
+
+  function tableText() {
+    var lines = ['name\tversion\tscope\tdirect\tpurl'];
+    state.comps.forEach(function (c) { lines.push([c.name, c.version || '-', c.scope, c.direct ? 'yes' : 'no', c.purl].join('\t')); });
+    return lines.join('\n');
+  }
+
+  /* ---------------- checks ---------------- */
+  function render() {
+    var parsed = parse(state.kind, $('manifest').value);
+    state.comps = parsed.comps;
+    var direct = parsed.comps.filter(function (c) { return c.direct; }).length;
+    $('nComp').textContent = String(parsed.comps.length);
+    $('nDirect').textContent = String(direct);
+    $('support').textContent = supportEnd().slice(0, 4);
+
+    var list = [];
+    function add(s, t) { list.push({ s: s, t: t }); }
+    if (!parsed.ok) {
+      add('err', parsed.error ? T('cr.chk.parseerr', { m: parsed.error }) : T('cr.chk.noinput'));
+    } else {
+      add('ok', T('cr.chk.found', { n: parsed.comps.length }));
+      if (parsed.note === 'lock') add('ok', T('cr.chk.lock'));
+      else if (parsed.comps.length) add('warn', T('cr.chk.directonly'));
+      var noVer = parsed.comps.filter(function (c) { return !c.version; }).length;
+      if (noVer) add('warn', T('cr.chk.nover', { n: noVer }));
+      else add('ok', T('cr.chk.vers'));
+    }
+    if (!$('pname').value.trim() || !$('pver').value.trim()) add('err', T('cr.chk.product'));
+    else add('ok', T('cr.chk.productok'));
+    if (!$('supplier').value.trim()) add('warn', T('cr.chk.supplier'));
+    else add('ok', T('cr.chk.supplierok'));
+    if (!$('contact').value.trim()) add('warn', T('cr.chk.contact'));
+    else add('ok', T('cr.chk.contactok'));
+    if (!$('market').value) add('warn', T('cr.chk.market'));
+    else add('ok', T('cr.chk.support', { d: supportEnd() }));
+
+    var ul = $('checks'); ul.innerHTML = '';
+    list.forEach(function (i) { var li = document.createElement('li'); li.className = i.s; li.textContent = i.t; ul.appendChild(li); });
+
+    if (state.view === 'cdx') $('output').textContent = JSON.stringify(cdx(), null, 2);
+    else if (state.view === 'spdx') $('output').textContent = JSON.stringify(spdx(), null, 2);
+    else $('output').textContent = tableText();
+  }
+
+  /* ---------------- wiring ---------------- */
+  var SAMPLES = {
+    'package.json': '{\n  "name": "tradelab-gateway",\n  "version": "1.4.0",\n  "dependencies": {\n    "express": "^4.19.2",\n    "jsonwebtoken": "9.0.2",\n    "@sentry/node": "~8.30.0"\n  },\n  "devDependencies": {\n    "vitest": "^2.1.1"\n  }\n}',
+    'package-lock.json': '{\n  "name": "tradelab-gateway",\n  "lockfileVersion": 3,\n  "packages": {\n    "": { "name": "tradelab-gateway", "version": "1.4.0" },\n    "node_modules/express": { "version": "4.19.2", "integrity": "sha512-T9C8LmYFFR/LiT4lpVEHCJN7+21VwvZfd0L+2yyEbok+RBL0heOS8oOSwoBKcKklq9yO4rATGVfr0FCuCcgLww==" },\n    "node_modules/cookie": { "version": "0.6.0" },\n    "node_modules/mime": { "version": "1.6.0" }\n  }\n}',
+    'requirements.txt': '# runtime\nflask==3.0.3\nrequests>=2.31.0\nuvicorn[standard]==0.30.6\npydantic==2.8.2 ; python_version < "3.13"\n--index-url https://pypi.org/simple',
+    'pyproject.toml': '[project]\nname = "tradelab-api"\nversion = "0.9.2"\ndependencies = [\n  "fastapi==0.115.0",\n  "httpx>=0.27",\n  "structlog==24.1.0",\n]\n\n[tool.poetry.dependencies]\npython = "^3.12"\nsqlalchemy = "2.0.35"',
+    'composer.json': '{\n  "name": "tradelab/shop",\n  "require": {\n    "php": ">=8.2",\n    "symfony/console": "^7.1",\n    "guzzlehttp/guzzle": "7.9.2"\n  },\n  "require-dev": {\n    "phpunit/phpunit": "^11.0"\n  }\n}',
+    'go.mod': 'module tradelab/gateway\n\ngo 1.23\n\nrequire (\n\tgithub.com/gin-gonic/gin v1.10.0\n\tgithub.com/jackc/pgx/v5 v5.6.0\n)\n\nrequire github.com/stretchr/testify v1.9.0\n'
+  };
+
+  $('tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-kind]');
+    if (!b) return;
+    state.kind = b.getAttribute('data-kind');
+    Array.prototype.forEach.call($('tabs').querySelectorAll('button'), function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+    render();
+  });
+  $('outTabs').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-out]');
+    if (!b) return;
+    state.view = b.getAttribute('data-out');
+    Array.prototype.forEach.call($('outTabs').querySelectorAll('button'), function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+    render();
+  });
+  $('sample').addEventListener('click', function () { $('manifest').value = SAMPLES[state.kind] || ''; render(); });
+  $('clear').addEventListener('click', function () { $('manifest').value = ''; render(); });
+  $('manifest').addEventListener('input', render);
+  ['pname', 'pver', 'ptype', 'supplier', 'contact', 'market'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  $('file').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var name = f.name;
+    if (SAMPLES[name] !== undefined || /package(-lock)?\.json|requirements.*\.txt|pyproject\.toml|composer\.json|go\.mod/.test(name)) {
+      state.kind = SAMPLES[name] !== undefined ? name : (/lock/.test(name) ? 'package-lock.json' : name.replace(/^.*\//, ''));
+      Array.prototype.forEach.call($('tabs').querySelectorAll('button'), function (x) { x.setAttribute('aria-selected', x.getAttribute('data-kind') === state.kind ? 'true' : 'false'); });
+    }
+    var r = new FileReader();
+    r.onload = function () { $('manifest').value = String(r.result); render(); };
+    r.readAsText(f);
+  });
+
+  function download(name, mime, content) {
+    var blob = new Blob([content], { type: mime });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+  $('dlOut').addEventListener('click', function () {
+    var base = ($('pname').value || 'product').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    if (state.view === 'cdx') download(base + '.cdx.json', 'application/json', JSON.stringify(cdx(), null, 2));
+    else if (state.view === 'spdx') download(base + '.spdx.json', 'application/json', JSON.stringify(spdx(), null, 2));
+    else download(base + '-components.tsv', 'text/tab-separated-values', tableText());
+  });
+  $('copyOut').addEventListener('click', function () {
+    var txt = $('output').textContent;
+    var b = $('copyOut'), old = b.textContent;
+    function done() { b.textContent = T('common.copied'); setTimeout(function () { b.textContent = old; }, 1400); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fallback);
+    else fallback();
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = txt;
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { }
+      ta.remove();
+    }
+  });
+
+  window.__saveState = function () {
+    try {
+      sessionStorage.setItem('tl.cr', JSON.stringify({
+        kind: state.kind, view: state.view, manifest: $('manifest').value,
+        pname: $('pname').value, pver: $('pver').value, ptype: $('ptype').value,
+        supplier: $('supplier').value, contact: $('contact').value, market: $('market').value
+      }));
+    } catch (e) { }
+  };
+
+  (function start() {
+    try {
+      var raw = sessionStorage.getItem('tl.cr');
+      if (raw) {
+        var s = JSON.parse(raw);
+        state.kind = s.kind || state.kind; state.view = s.view || state.view;
+        $('manifest').value = s.manifest || '';
+        ['pname', 'pver', 'ptype', 'supplier', 'contact', 'market'].forEach(function (k) { if (s[k] !== undefined) $(k).value = s[k]; });
+        Array.prototype.forEach.call($('tabs').querySelectorAll('button'), function (x) { x.setAttribute('aria-selected', x.getAttribute('data-kind') === state.kind ? 'true' : 'false'); });
+        Array.prototype.forEach.call($('outTabs').querySelectorAll('button'), function (x) { x.setAttribute('aria-selected', x.getAttribute('data-out') === state.view ? 'true' : 'false'); });
+      } else {
+        $('manifest').value = SAMPLES['package.json'];
+      }
+    } catch (e) { $('manifest').value = SAMPLES['package.json']; }
+    function relabel() { if (window.I18N) window.I18N.apply(document); render(); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', relabel);
+    else relabel();
+  })();
+})();
+</script>
+<script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+<script>
+(function () {
+  function loadRS() {
+    var s = document.createElement('script');
+    s.src = 'https://jwrkh0943-ctrl.github.io/report-share.js';
+    s.setAttribute('data-report-target', '#resultCard');
+    s.setAttribute('data-cta-href', 'https://jwrkh0943-ctrl.github.io/eu-trade-calc/');
+    s.setAttribute('data-cta-label', 'CBAM & EUDR batch kit');
+    s.setAttribute('data-cta-note', 'Annual import workbook + templates');
+    s.setAttribute('data-lang', (window.I18N && window.I18N.lang) || 'en');
+    document.body.appendChild(s);
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', loadRS); } else { loadRS(); }
+})();
+</script>
+</body>
+</html>

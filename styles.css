@@ -246,3 +246,36 @@ h1 .hl{color:var(--accent)}
 .site-footer a{color:var(--ink-2)}
 .foot-note{font-size:12.4px;color:var(--sub);margin-top:16px;line-height:1.6}
 .legal{font-size:11.8px;color:var(--sub);margin-top:8px}
+
+/* --- 2026-12-04: battery passport / CRA SBOM / PPWR pages --- */
+.nav a.opt2{white-space:nowrap}
+@media(max-width:900px){.nav a.opt2{display:none}}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+@media(max-width:560px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);margin-top:10px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:520px}
+.tbl th,.tbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl th{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--sub);background:var(--card-2);font-weight:750}
+.tbl td:first-child{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+.out{font-family:var(--num);font-size:11.5px;line-height:1.5;background:var(--card-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px;max-height:340px;overflow:auto;white-space:pre;margin:0;color:var(--ink-2)}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter>i{display:block;height:100%;background:var(--good);width:0;transition:width .2s}
+.ctl{list-style:none;padding:0;margin:12px 0 0;font-size:12.8px;line-height:1.5}
+.ctl li{padding:4px 0 4px 22px;position:relative;color:var(--ink-2)}
+.ctl li:before{position:absolute;left:2px;top:4px;font-weight:800}
+.ctl li.ok:before{content:"✓";color:var(--good)}
+.ctl li.warn:before{content:"!";color:var(--warn)}
+.ctl li.err:before{content:"×";color:var(--bad)}
+.qrbox{display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
+.qrbox canvas,.qrbox img{width:100%;max-width:232px;height:auto;display:block}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:6px 12px;font-size:13px;margin:0}
+.kv dt{color:var(--sub);min-width:0}
+.kv dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;min-width:0}
+.drop{border:2px dashed var(--line-strong);border-radius:var(--radius);padding:22px 16px;text-align:center;background:var(--card-2);cursor:pointer}
+.drop.over{border-color:var(--brand);background:var(--brand-soft)}
+.drop b{display:block;font-size:14.5px;margin-bottom:4px}
+.drop span{font-size:12.5px;color:var(--sub)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{border:1px solid var(--line-strong);background:var(--card);color:var(--sub);font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff}

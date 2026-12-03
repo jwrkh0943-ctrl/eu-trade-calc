@@ -1130,6 +1130,12 @@
   }
 
   window.I18N = {
+    add: function (dict) {
+      LANGS.forEach(function (l) {
+        if (dict[l]) { Object.keys(dict[l]).forEach(function (k) { DICT[l][k] = dict[l][k]; }); }
+      });
+      if (document.readyState !== 'loading') { apply(document); }
+    },
     t: t,
     apply: apply,
     setLang: setLang,

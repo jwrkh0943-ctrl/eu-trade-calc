@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-page="bd">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EU battery passport builder 2027 — QR code and JSON-LD generator</title>
+<meta name="description" content="Free builder for the EU battery passport due from 18 February 2027 (Regulation (EU) 2023/1542, Art. 77): scope check, Annex XIII data points, unique identifier, QR code and JSON-LD, generated in your browser with nothing uploaded.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/battery-dpp-generator.html">
+<link rel="alternate" hreflang="en" href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/battery-dpp-generator.html?lang=en">
+<link rel="alternate" hreflang="de" href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/battery-dpp-generator.html?lang=de">
+<link rel="alternate" hreflang="fr" href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/battery-dpp-generator.html?lang=fr">
+<link rel="alternate" hreflang="es" href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/battery-dpp-generator.html?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/battery-dpp-generator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<meta name="theme-color" content="#12356b">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Trade Lab">
+<meta property="og:title" content="EU battery passport 2027 — QR code and JSON-LD builder">
+<meta property="og:description" content="From 18 February 2027 LMT, industrial over 2 kWh and EV batteries need a passport behind a QR code. Build and check yours here, free.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/eu-trade-calc/battery-dpp-generator.html">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312356b'/%3E%3Ctext x='32' y='45' font-size='30' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3EBP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"EU battery passport builder 2027","url":"https://jwrkh0943-ctrl.github.io/eu-trade-calc/battery-dpp-generator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","browserRequirements":"JavaScript required","inLanguage":["en","de","fr","es"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Builds the public data block of the EU battery passport required from 18 February 2027 by Regulation (EU) 2023/1542 Article 77, with a unique identifier, a scannable QR code and JSON-LD output, all calculated in the browser.","featureList":["Scope check for LMT, industrial over 2 kWh and EV batteries","Annex XIII public data points with a completeness check","ISO/IEC 15459-style unique identifier helper","QR code generated locally (ISO/IEC 18004) and downloadable","JSON-LD output for a passport resolver"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Which batteries need a battery passport from 18 February 2027?","acceptedAnswer":{"@type":"Answer","text":"Every LMT battery, every industrial battery with a capacity above 2 kWh and every EV battery placed on the market or put into service in the EU. Portable batteries and industrial batteries of 2 kWh or less are outside Article 77. A battery already placed on the market before that date does not have to be retrofitted."}},
+{"@type":"Question","name":"Is the carbon footprint in the passport in February 2027?","acceptedAnswer":{"@type":"Answer","text":"No. The Commission's FAQ states that carbon footprint, recycled content and due diligence information are not required in February 2027. Those obligations have their own dates; the due diligence report applies from 18 August 2027."}},
+{"@type":"Question","name":"What has to be behind the QR code?","acceptedAnswer":{"@type":"Answer","text":"A unique identifier that the economic operator places on the market attributes to the battery, encoded in a QR code complying with the ISO/IEC 15459 series (Article 77(3)). The QR resolves to the passport data: public data for everyone, and restricted layers for authorities, notified bodies and legitimate users such as repairers and recyclers."}},
+{"@type":"Question","name":"Does the passport have to be hosted in the EU?","acceptedAnswer":{"@type":"Answer","text":"The Regulation requires open standards, an interoperable machine-readable format and no vendor lock-in (Articles 77(5) and 78). It does not name a hosting location. What it does require is that the economic operator placing the battery on the market keeps the information accurate, complete and up to date, and that access is free of charge."}}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="head-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">TL</span><span class="full" data-i18n="brand.name">Trade Lab</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="cbam-calculator.html" data-i18n="nav.cbam">CBAM calculator</a>
+      <a href="eudr-geojson-validator.html" data-i18n="nav.eudr">EUDR checker</a>
+      <a class="opt2" href="battery-dpp-generator.html" aria-current="page" data-i18n="nav.bd">Battery passport</a>
+      <a class="opt2" href="cra-sbom-generator.html" data-i18n="nav.cr">CRA SBOM</a>
+      <a class="opt2" href="ppwr-packaging-checker.html" data-i18n="nav.pw">PPWR packaging</a>
+      <a class="opt" href="https://jwrkh0943-ctrl.github.io/" data-i18n="nav.hub">All free tools</a>
+      <span class="langsw" role="group" data-i18n-aria="nav.lang" aria-label="Language">
+        <button type="button" data-setlang="en" aria-pressed="true">EN</button><button type="button" data-setlang="de" aria-pressed="false">DE</button><button type="button" data-setlang="fr" aria-pressed="false">FR</button><button type="button" data-setlang="es" aria-pressed="false">ES</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="bd.hero.eyebrow">Batteries Regulation · 18 February 2027</span></span>
+    <h1 data-i18n-html="bd.hero.h1">The battery passport, <span class="hl">built and checked before February</span></h1>
+    <p class="lede" data-i18n="bd.hero.lede">From 18 February 2027 every LMT battery, industrial battery above 2 kWh and EV battery needs an electronic record reachable by QR code (Regulation (EU) 2023/1542, Art. 77). Fill the Annex XIII data points here and get the identifier, a scannable QR and JSON-LD for your resolver. Nothing leaves this tab.</p>
+    <div class="hero-meta">
+      <span>✓ <span data-i18n="bd.hero.m1">Scope check in one question</span></span>
+      <span>✓ <span data-i18n="bd.hero.m2">QR generated locally</span></span>
+      <span>✓ EN · DE · FR · ES</span>
+    </div>
+  </section>
+
+  <section class="answer" aria-live="polite">
+    <div class="big"><small data-i18n="bd.answer.label">Time left until 18 February 2027</small><span id="dday">—</span></div>
+    <div class="txt" data-i18n="bd.answer.text">The passport attaches to each LMT, industrial over 2 kWh and EV battery placed on the market or put into service from that day. The QR code and the unique identifier must follow the ISO/IEC 15459 series; the data behind them must be open-standard, machine-readable and free to access.</div>
+  </section>
+
+  <section class="section">
+    <h2 data-i18n="bd.scope.h2">1 · Is your battery in scope?</h2>
+    <p class="sub" data-i18n="bd.scope.sub">Article 77(1) draws the line by category, not by who makes it.</p>
+    <div class="card calc-card">
+      <div class="fgrid">
+        <div class="field">
+          <label for="cat" data-i18n="bd.f.cat">Battery category</label>
+          <div class="input-row"><select id="cat">
+            <option value="lmt" data-i18n="bd.cat.lmt">LMT battery (e-bike, e-scooter, light means of transport)</option>
+            <option value="ind" data-i18n="bd.cat.ind">Industrial battery above 2 kWh</option>
+            <option value="ind2" data-i18n="bd.cat.ind2">Industrial battery of 2 kWh or less</option>
+            <option value="ev" data-i18n="bd.cat.ev">EV battery</option>
+            <option value="sli" data-i18n="bd.cat.sli">SLI battery (starter, lighting, ignition)</option>
+            <option value="port" data-i18n="bd.cat.port">Portable battery</option>
+          </select></div>
+        </div>
+        <div class="field">
+          <label for="kwh" data-i18n="bd.f.cap">Rated energy</label>
+          <div class="input-row"><input id="kwh" type="number" inputmode="decimal" min="0" step="0.1" value="1.5"><span class="unit">kWh</span></div>
+          <div class="field-note" data-i18n="bd.f.cap.note">Only used for industrial batteries: the 2 kWh line decides whether a passport is required.</div>
+        </div>
+      </div>
+      <div id="scopeOut" class="answer" style="margin:14px 0 0;padding:12px 14px"><div class="txt" id="scopeTxt">—</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 data-i18n="bd.build.h2">2 · Fill the public data points</h2>
+    <p class="sub" data-i18n="bd.build.sub">These are the points the Commission's guidance marks as due in February 2027. Carbon footprint, recycled content and due diligence have later dates and are shown separately.</p>
+    <div class="calc-wrap">
+      <div class="card calc-card">
+        <h2 data-i18n="bd.form.h2">Passport data</h2>
+        <p class="calc-sub" data-i18n="bd.form.sub">Everything is calculated in this tab. Nothing is stored or sent.</p>
+        <div class="field">
+          <label for="uid" data-i18n="bd.f.uid">Unique identifier</label>
+          <div class="input-row"><input id="uid" type="text" autocomplete="off" spellcheck="false" value="EU-BAT-2027-LMT-0001" placeholder="e.g. EU-BAT-2027-LMT-0001"><button class="btn btn-ghost btn-sm" id="genId" type="button" data-i18n="bd.f.uid.gen">Generate</button></div>
+          <div class="field-note" data-i18n="bd.f.uid.note">The operator attributes it; the QR for the passport encodes it under the ISO/IEC 15459 series (Art. 77(3)).</div>
+        </div>
+        <div class="field">
+          <label for="host" data-i18n="bd.f.host">Passport address (your resolver)</label>
+          <div class="input-row"><input id="host" type="url" autocomplete="off" spellcheck="false" value="https://passport.example.com/b/"><span class="unit">URL</span></div>
+          <div class="field-note" data-i18n="bd.f.host.note">The QR points here, with the identifier appended. Replace the example host with your own before printing.</div>
+        </div>
+        <div class="fgrid">
+          <div class="field">
+            <label for="model" data-i18n="bd.f.model">Battery model</label>
+            <div class="input-row"><input id="model" type="text" autocomplete="off" value="TL-LMT-480"></div>
+          </div>
+          <div class="field">
+            <label for="mfr" data-i18n="bd.f.mfr">Manufacturer</label>
+            <div class="input-row"><input id="mfr" type="text" autocomplete="off" value="Example Cells GmbH"></div>
+          </div>
+          <div class="field">
+            <label for="eoid" data-i18n="bd.f.eoid">Economic operator identifier</label>
+            <div class="input-row"><input id="eoid" type="text" autocomplete="off" value="DE-EO-0001234"></div>
+          </div>
+          <div class="field">
+            <label for="country" data-i18n="bd.f.country">Place of manufacture</label>
+            <div class="input-row"><input id="country" type="text" autocomplete="off" maxlength="2" value="DE" style="text-transform:uppercase"><span class="unit" data-i18n="bd.f.country.unit">ISO 3166</span></div>
+          </div>
+          <div class="field">
+            <label for="mdate" data-i18n="bd.f.mdate">Manufacturing date</label>
+            <div class="input-row"><input id="mdate" type="date" value="2026-11-20"></div>
+          </div>
+          <div class="field">
+            <label for="sdate" data-i18n="bd.f.sdate">Put into service</label>
+            <div class="input-row"><input id="sdate" type="date" value="2027-03-01"></div>
+          </div>
+        </div>
+        <div class="adv" style="border-top:1px dashed var(--line)">
+          <h3 style="font-size:14px;margin:6px 0 8px" data-i18n="bd.form.perf">Performance and durability</h3>
+          <div class="fgrid">
+            <div class="field">
+              <label for="cap" data-i18n="bd.f.ah">Rated capacity</label>
+              <div class="input-row"><input id="cap" type="number" inputmode="decimal" min="0" step="0.1" value="48"><span class="unit">Ah</span></div>
+            </div>
+            <div class="field">
+              <label for="volt" data-i18n="bd.f.v">Nominal voltage</label>
+              <div class="input-row"><input id="volt" type="number" inputmode="decimal" min="0" step="0.1" value="36"><span class="unit">V</span></div>
+            </div>
+            <div class="field">
+              <label for="cycles" data-i18n="bd.f.cycles">Expected lifetime</label>
+              <div class="input-row"><input id="cycles" type="number" inputmode="numeric" min="0" step="100" value="800"><span class="unit" data-i18n="bd.unit.cycles">cycles</span></div>
+            </div>
+            <div class="field">
+              <label for="years" data-i18n="bd.f.years">Expected service life</label>
+              <div class="input-row"><input id="years" type="number" inputmode="numeric" min="0" step="1" value="5"><span class="unit" data-i18n="bd.unit.years">years</span></div>
+            </div>
+            <div class="field">
+              <label for="weight" data-i18n="bd.f.weight">Battery weight</label>
+              <div class="input-row"><input id="weight" type="number" inputmode="decimal" min="0" step="0.1" value="3.2"><span class="unit">kg</span></div>
+            </div>
+            <div class="field">
+              <label for="chem" data-i18n="bd.f.chem">Chemistry</label>
+              <div class="input-row"><select id="chem">
+                <option value="LFP">LFP (lithium iron phosphate)</option>
+                <option value="NMC">NMC (nickel manganese cobalt)</option>
+                <option value="NCA">NCA (nickel cobalt aluminium)</option>
+                <option value="LTO">LTO (lithium titanate)</option>
+                <option value="lead-acid">Lead-acid</option>
+                <option value="other" data-i18n="bd.chem.other">Other</option>
+              </select></div>
+            </div>
+          </div>
+        </div>
+        <div class="adv">
+          <h3 style="font-size:14px;margin:6px 0 8px" data-i18n="bd.form.later">Data with a later date</h3>
+          <div class="field">
+            <label for="cf" data-i18n="bd.f.cf">Carbon footprint declaration</label>
+            <div class="input-row"><input id="cf" type="number" inputmode="decimal" min="0" step="1" value="0"><span class="unit">kgCO₂e/kWh</span></div>
+            <div class="field-note" data-i18n="bd.f.cf.note">Not required in the passport in February 2027 (Commission FAQ). Leave 0 to omit it.</div>
+          </div>
+          <div class="field">
+            <label for="dd" data-i18n="bd.f.dd">Due diligence report URL</label>
+            <div class="input-row"><input id="dd" type="url" autocomplete="off" spellcheck="false" placeholder="https://…"></div>
+            <div class="field-note" data-i18n="bd.f.dd.note">The supply-chain due diligence obligation applies from 18 August 2027 (Art. 48).</div>
+          </div>
+          <div class="field">
+            <label for="dis" data-i18n="bd.f.dis">Dismantling information URL</label>
+            <div class="input-row"><input id="dis" type="url" autocomplete="off" spellcheck="false" placeholder="https://…"></div>
+            <div class="field-note" data-i18n="bd.f.dis.note">For repairers, remanufacturers and recyclers — a restricted layer, not public data.</div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-ghost btn-sm" id="reset" type="button" data-i18n="common.reset">Reset</button>
+        </div>
+      </div>
+
+      <div class="card calc-card" id="resultCard">
+        <h2 data-i18n="bd.res.h2">3 · QR code and JSON-LD</h2>
+        <p class="calc-sub" data-i18n="bd.res.sub">Scan the code with a phone to test your resolver before the label goes to print.</p>
+        <div class="calc-wrap" style="grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:14px;margin-top:8px">
+          <div>
+            <div class="qrbox"><canvas id="qr" width="232" height="232" aria-label="QR code of the battery passport address" data-i18n-aria="bd.res.qr.aria"></canvas></div>
+            <div class="actions" style="margin-top:8px">
+              <button class="btn btn-ghost btn-sm" id="dlPng" type="button" data-i18n="bd.res.png">PNG</button>
+              <button class="btn btn-ghost btn-sm" id="dlSvg" type="button" data-i18n="bd.res.svg">SVG</button>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:11.5px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;color:var(--sub)" data-i18n="bd.res.pct">Public data complete</div>
+            <div class="meter" style="margin:6px 0 10px"><i id="bar"></i></div>
+            <dl class="kv">
+              <dt data-i18n="bd.res.k1">Rated energy</dt><dd id="kEnergy">—</dd>
+              <dt data-i18n="bd.res.k2">QR payload</dt><dd id="kPayload">—</dd>
+              <dt data-i18n="bd.res.k3">QR version</dt><dd id="kVer">—</dd>
+              <dt data-i18n="bd.res.k4">Passport URL</dt><dd id="kUrl" style="word-break:break-all;font-weight:600;text-align:right">—</dd>
+            </dl>
+          </div>
+        </div>
+        <ul class="ctl" id="checks" aria-live="polite"></ul>
+        <div class="actions">
+          <button class="btn btn-primary btn-sm" id="copyJson" type="button" data-i18n="bd.res.copy">Copy JSON-LD</button>
+          <button class="btn btn-ghost btn-sm" id="dlJson" type="button" data-i18n="bd.res.dl">Download .jsonld</button>
+        </div>
+        <pre class="out" id="jsonLd" style="margin-top:12px">{}</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 data-i18n="bd.time.h2">What is due, and when</h2>
+    <p class="sub" data-i18n="bd.time.sub">Only the first row bites in February 2027. The rest are separate obligations in the same Regulation.</p>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr>
+          <th data-i18n="bd.t.date">Date</th><th data-i18n="bd.t.what">What becomes due</th><th data-i18n="bd.t.src">Source</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>18 Feb 2027</td><td data-i18n="bd.t.r1">Battery passport, QR code and unique identifier for LMT, industrial over 2 kWh and EV batteries; labelling with the QR</td><td>Art. 77, Art. 13(6)</td></tr>
+          <tr><td>18 Aug 2027</td><td data-i18n="bd.t.r2">Supply-chain due diligence policy, report and third-party verification</td><td>Art. 48</td></tr>
+          <tr><td>after a delegated act</td><td data-i18n="bd.t.r3">Carbon footprint declaration and label — format still to be specified</td><td>Art. 7</td></tr>
+          <tr><td>18 Aug 2031</td><td data-i18n="bd.t.r4">Recycled content: 16 % cobalt, 85 % lead, 6 % lithium, 6 % nickel (26 / 85 / 12 / 15 % from 2036)</td><td>Art. 8</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section prose">
+    <h2 data-i18n="bd.why.h2">Why a QR code is the easy part, and the data is not</h2>
+    <p data-i18n="bd.why.p1">Encoding a URL in a QR code takes a millisecond. What the Regulation asks for is harder: one identifier that survives the battery's whole life, a public layer anyone can read, and restricted layers that repairers, second-life operators and recyclers can open without asking you. The passport also has to keep working when the battery changes hands — and stop existing once it is recycled (Art. 77(8)). A printed label that points at a spreadsheet is not a passport.</p>
+    <p data-i18n="bd.why.p2">There is no adopted machine-readable schema for the passport yet. The Commission published guidance on the data points by category, and the delegated and implementing acts that fix the format are still coming. The JSON-LD here is therefore a carrier you can map to your resolver, not a certified format: it names each data point, keeps public and restricted data apart, and gives your IT team something concrete to argue with.</p>
+    <p class="small" data-i18n="bd.why.small">Trade Lab is independent and not affiliated with the European Commission. The Regulation, the Commission's guidance and your notified body or market surveillance authority prevail.</p>
+  </section>
+
+  <section class="section">
+    <h2 data-i18n="bd.faq.h2">Questions that come up first</h2>
+    <details class="adv"><summary data-i18n="bd.q1">Do portable batteries need a passport?</summary><p class="field-note" data-i18n="bd.a1">No. Article 77 covers LMT batteries, industrial batteries above 2 kWh and EV batteries. Portable batteries and industrial batteries of 2 kWh or less keep their labelling and collection duties but get no passport.</p></details>
+    <details class="adv"><summary data-i18n="bd.q2">Do batteries already on the market need one?</summary><p class="field-note" data-i18n="bd.a2">The obligation attaches to batteries placed on the market or put into service from 18 February 2027. A battery sold before that date is not retrofitted, but anything you place after it needs a passport from the first unit.</p></details>
+    <details class="adv"><summary data-i18n="bd.q3">Who may see what?</summary><p class="field-note" data-i18n="bd.a3">Annex XIII splits the passport into public data, data for notified bodies, market surveillance authorities and the Commission, and data for anyone with a legitimate interest — repairers, remanufacturers, second-life operators and recyclers, and for an individual battery also its purchaser for aggregation purposes.</p></details>
+    <details class="adv"><summary data-i18n="bd.q4">Is a QR code enough, or do I need a data carrier on the battery?</summary><p class="field-note" data-i18n="bd.a4">Article 13(6) requires the QR code on the battery. A printed label is common, but the case for laser marking or an embedded tag is that the label has to survive the battery's life; the Regulation also requires the identifier to meet the ISO/IEC 15459 series.</p></details>
+    <details class="adv"><summary data-i18n="bd.q5">What does this tool not do?</summary><p class="field-note" data-i18n="bd.a5">It does not host the passport, sign it, or register anything. It builds the data block, checks completeness against the February 2027 points, and gives you a QR and JSON-LD you can hand to your resolver.</p></details>
+  </section>
+
+  <section class="section prose">
+    <h2 data-i18n="common.source">Sources</h2>
+    <ul style="font-size:13.6px">
+      <li><a href="https://eur-lex.europa.eu/eli/reg/2023/1542/oj" target="_blank" rel="noopener">Regulation (EU) 2023/1542</a> — Art. 13(6), Art. 77, Art. 78, Annex XIII</li>
+      <li><a href="https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/eu-digital-product-passport-faq-batteries_en" target="_blank" rel="noopener">European Commission — Digital Product Passport FAQ for batteries</a></li>
+      <li><a href="https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en" target="_blank" rel="noopener">Guidance document: Digital Batteries Passport — data points by category (v4, 19 Nov 2026)</a></li>
+    </ul>
+    <p class="small" data-i18n="bd.src.note">Rules checked 4 December 2026.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4 data-i18n="common.foot.tools">This site</h4>
+        <ul>
+          <li><a href="cbam-calculator.html" data-i18n="common.foot.cbam">CBAM calculator</a></li>
+          <li><a href="eudr-geojson-validator.html" data-i18n="common.foot.eudr">EUDR GeoJSON checker</a></li>
+          <li><a href="battery-dpp-generator.html" data-i18n="common.foot.bd">Battery passport builder</a></li>
+          <li><a href="cra-sbom-generator.html" data-i18n="common.foot.cr">CRA SBOM generator</a></li>
+          <li><a href="ppwr-packaging-checker.html" data-i18n="common.foot.pw">PPWR packaging checker</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/privacy.html">Privacy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="common.foot.others">Other free tools</h4>
+        <ul>
+          <li><a href="https://jwrkh0943-ctrl.github.io/">Tools Lab (hub)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/de-rechner/" hreflang="de">Rechenwerk (DE)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/fr-calc/" hreflang="fr">Chiffre Lab (FR)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/es-calc/" hreflang="es">Cifra Lab (ES)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/b2b-calc/">B2B Calc Lab</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/de-rechner/xrechnung-checker.html" hreflang="de">XRechnung XML checker (DE)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/pl-ksef/" hreflang="pl">KSeF 2.0 checker (PL)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="common.source">Sources</h4>
+        <ul>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2023/1542/oj" target="_blank" rel="noopener">Regulation (EU) 2023/1542</a></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2023/956/oj" target="_blank" rel="noopener">Regulation (EU) 2023/956</a></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2023/1115/oj" target="_blank" rel="noopener">Regulation (EU) 2023/1115</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-note" data-i18n="common.foot.legal">Trade Lab is an independent tool, not a law firm, customs broker or consultancy. Figures are estimates for budgeting and screening; the legal text and your national competent authority prevail.</p>
+    <p class="legal" data-i18n="common.foot.rights">© 2026 Trade Lab · Rules checked December 2026</p>
+  </div>
+</footer>
+
+<script src="qr.js"></script>
+<script src="i18n.js"></script>
+<script src="i18n-extra.js"></script>
+<script>
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  var T = function (k, v) { return (window.I18N ? window.I18N.t(k, v) : k); };
+  var fmtNum = function (n, d) {
+    try { return new Intl.NumberFormat((window.I18N && window.I18N.lang) || 'en', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }).format(n); }
+    catch (e) { return String(n); }
+  };
+
+  /* ---------- D-day ---------- */
+  var TARGET = Date.UTC(2027, 1, 18);
+  function dday() {
+    var now = new Date();
+    var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    var days = Math.round((TARGET - today) / 86400000);
+    return days >= 0 ? 'D-' + days : T('bd.dday.past', { n: -days });
+  }
+
+  /* ---------- scope ---------- */
+  var SCOPE_TEXT = {
+    lmt: 'bd.scope.lmt', ind: 'bd.scope.ind', ind2: 'bd.scope.ind2',
+    ev: 'bd.scope.ev', sli: 'bd.scope.sli', port: 'bd.scope.port'
+  };
+  function scopeState() {
+    var cat = $('cat').value, kwh = parseFloat($('kwh').value) || 0;
+    if (cat === 'ind') {
+      return kwh > 2 ? { in: true, key: 'ind' } : { in: false, key: 'ind2' };
+    }
+    return { in: (cat === 'lmt' || cat === 'ev'), key: cat };
+  }
+
+  function url() {
+    var host = $('host').value.trim();
+    if (!host) return $('uid').value.trim();
+    return host.replace(/\s+/g, '') + encodeURIComponent($('uid').value.trim());
+  }
+
+  function passport() {
+    var cat = $('cat').value;
+    var obj = {
+      '@context': {
+        schema: 'https://schema.org/',
+        dpp: 'https://jwrkh0943-ctrl.github.io/eu-trade-calc/battery-dpp-generator.html#vocab/'
+      },
+      '@type': ['dpp:BatteryPassport'],
+      '@id': url(),
+      'dpp:uniqueIdentifier': $('uid').value.trim(),
+      'dpp:dataCarrier': 'QR code, ISO/IEC 15459 series (Art. 77(3))',
+      'dpp:batteryCategory': ({ lmt: 'LMT battery', ind: 'Industrial battery > 2 kWh', ind2: 'Industrial battery ≤ 2 kWh', ev: 'EV battery', sli: 'SLI battery', port: 'Portable battery' })[cat],
+      'dpp:modelIdentifier': $('model').value.trim(),
+      'dpp:manufacturer': {
+        '@type': 'schema:Organization',
+        'schema:name': $('mfr').value.trim(),
+        'dpp:economicOperatorIdentifier': $('eoid').value.trim()
+      },
+      'dpp:placeOfManufacture': { '@type': 'schema:Country', 'schema:identifier': $('country').value.trim().toUpperCase() },
+      'dpp:manufacturingDate': $('mdate').value,
+      'dpp:putIntoServiceDate': $('sdate').value || null,
+      'dpp:weight': { '@type': 'schema:QuantitativeValue', value: num('weight'), unit: 'kg' },
+      'dpp:performance': {
+        'dpp:ratedCapacity': { value: num('cap'), unit: 'Ah' },
+        'dpp:nominalVoltage': { value: num('volt'), unit: 'V' },
+        'dpp:ratedEnergy': { value: Math.round((num('cap') * num('volt')) / 1000 * 1000) / 1000, unit: 'kWh' },
+        'dpp:expectedLifetimeCycles': num('cycles'),
+        'dpp:expectedServiceLifeYears': num('years'),
+        'dpp:chemistry': $('chem').value
+      },
+      'dpp:access': {
+        'dpp:publicData': url(),
+        'dpp:restrictedToAuthorities': true,
+        'dpp:restrictedToLegitimateInterest': $('dis').value.trim() ? [$('dis').value.trim()] : []
+      },
+      'dpp:laterObligations': {
+        'dpp:carbonFootprint': num('cf') > 0 ? { value: num('cf'), unit: 'kgCO2e/kWh', note: 'Declaration and label format pending' } : 'not required in February 2027',
+        'dpp:dueDiligenceReport': $('dd').value.trim() || 'due from 18 August 2027',
+        'dpp:recycledContent': 'first targets from 18 August 2031'
+      }
+    };
+    return obj;
+  }
+  function num(id) { var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
+
+  /* ---------- validation ---------- */
+  function checks() {
+    var list = [], uid = $('uid').value.trim(), host = $('host').value.trim();
+    var cat = $('cat').value, kwh = num('kwh');
+    var inScope = scopeState().in;
+    function add(state, text) { list.push({ state: state, text: text }); }
+
+    if (!inScope) add('warn', T('bd.chk.out'));
+    if (!uid) add('err', T('bd.chk.uid'));
+    else if (!/^[A-Za-z0-9][A-Za-z0-9._\-\/]{4,59}$/.test(uid)) add('warn', T('bd.chk.uidfmt'));
+    else add('ok', T('bd.chk.uidset'));
+    if (!/^https:\/\//i.test(host)) add('err', T('bd.chk.host'));
+    else if (/example\.(com|org|net)/i.test(host)) add('warn', T('bd.chk.hostex'));
+    else add('ok', T('bd.chk.hostok'));
+    if (!$('model').value.trim()) add('err', T('bd.chk.model'));
+    if (!$('mfr').value.trim()) add('err', T('bd.chk.mfr'));
+    if (!$('eoid').value.trim()) add('warn', T('bd.chk.eoid'));
+    if (!/^[A-Za-z]{2}$/.test($('country').value.trim())) add('warn', T('bd.chk.country'));
+    if (!$('mdate').value) add('err', T('bd.chk.mdate'));
+    else if ($('mdate').value > new Date().toISOString().slice(0, 10)) add('warn', T('bd.chk.mdatef'));
+    if (num('cap') <= 0) add('err', T('bd.chk.cap'));
+    if (num('volt') <= 0) add('err', T('bd.chk.volt'));
+    if (num('weight') <= 0) add('err', T('bd.chk.weight'));
+    if (num('cycles') <= 0) add('warn', T('bd.chk.cycles'));
+
+    var payload = url(), bytes = (function (s) { try { return new TextEncoder().encode(s).length; } catch (e) { return s.length; } })(payload);
+    if (bytes > 214) add('err', T('bd.chk.long', { n: bytes }));
+    else add('ok', T('bd.chk.fit', { n: bytes }));
+    if (inScope && cat === 'ind' && kwh > 2) add('ok', T('bd.chk.ind'));
+    return { list: list, payload: payload, bytes: bytes };
+  }
+
+  function mandatoryScore() {
+    var fields = ['uid', 'host', 'model', 'mfr', 'eoid', 'country', 'mdate'];
+    var nums = ['cap', 'volt', 'weight'];
+    var filled = 0, total = fields.length + nums.length;
+    fields.forEach(function (id) { if ($(id).value.trim() && !(id === 'host' && /example\./i.test($(id).value))) filled++; });
+    nums.forEach(function (id) { if (num(id) > 0) filled++; });
+    return Math.round(filled / total * 100);
+  }
+
+  /* ---------- render ---------- */
+  function drawQR(text) {
+    var canvas = $('qr'), ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    var res;
+    try { res = window.MiniQR.encode(text, 'M', null, null); }
+    catch (e) { $('kVer').textContent = '—'; return null; }
+    var n = res.size, quiet = 4, cell = Math.floor(canvas.width / (n + quiet * 2));
+    var off = Math.floor((canvas.width - cell * (n + quiet * 2)) / 2);
+    ctx.fillStyle = '#0d1521';
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) {
+      if (res.modules[r][c]) ctx.fillRect(off + (c + quiet) * cell, off + (r + quiet) * cell, cell, cell);
+    }
+    return res;
+  }
+
+  function render() {
+    var sc = scopeState();
+    $('scopeTxt').innerHTML = '<b>' + T(sc.in ? 'bd.scope.yes' : 'bd.scope.no') + '</b> ' + T(SCOPE_TEXT[sc.key], { kwh: fmtNum(num('kwh'), 1) });
+    $('dday').textContent = dday();
+
+    var c = checks();
+    var ul = $('checks');
+    ul.innerHTML = '';
+    c.list.forEach(function (item) {
+      var li = document.createElement('li');
+      li.className = item.state;
+      li.textContent = item.text;
+      ul.appendChild(li);
+    });
+
+    var pct = mandatoryScore();
+    $('bar').style.width = pct + '%';
+    $('kEnergy').textContent = fmtNum(Math.round((num('cap') * num('volt')) / 1000 * 1000) / 1000, 3) + ' kWh';
+    $('kPayload').textContent = T('bd.res.chars', { n: c.bytes });
+    $('kUrl').textContent = c.payload;
+    var qr = drawQR(c.payload);
+    $('kVer').textContent = qr ? ('v' + qr.version + ' · M · ' + qr.size + '×' + qr.size) : '—';
+
+    $('jsonLd').textContent = JSON.stringify(passport(), null, 2);
+  }
+
+  /* ---------- actions ---------- */
+  $('genId').addEventListener('click', function () {
+    var y = new Date().getFullYear();
+    var cat = ({ lmt: 'LMT', ind: 'IND', ind2: 'IND', ev: 'EV', sli: 'SLI', port: 'PORT' })[$('cat').value];
+    var rnd = Math.random().toString(36).slice(2, 8).toUpperCase();
+    $('uid').value = 'EU-BAT-' + y + '-' + cat + '-' + rnd;
+    render();
+  });
+
+  function download(name, mime, content) {
+    var blob = new Blob([content], { type: mime });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+
+  $('dlPng').addEventListener('click', function () {
+    var a = document.createElement('a');
+    a.href = $('qr').toDataURL('image/png');
+    a.download = ($('uid').value.trim() || 'battery-passport') + '-qr.png';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  $('dlSvg').addEventListener('click', function () {
+    var text = url(), res;
+    try { res = window.MiniQR.encode(text, 'M', null, null); } catch (e) { return; }
+    var n = res.size, q = 4, total = n + q * 2, d = '';
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) {
+      if (res.modules[r][c]) d += 'M' + (c + q) + ' ' + (r + q) + 'h1v1h-1z';
+    }
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + total * 8 + '" height="' + total * 8 +
+      '" viewBox="0 0 ' + total + ' ' + total + '" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="' + d + '" fill="#0d1521"/></svg>';
+    download(($('uid').value.trim() || 'battery-passport') + '-qr.svg', 'image/svg+xml', svg);
+  });
+
+  $('copyJson').addEventListener('click', function () {
+    var txt = JSON.stringify(passport(), null, 2);
+    function done() {
+      var b = $('copyJson'), old = b.textContent;
+      b.textContent = T('common.copied');
+      setTimeout(function () { b.textContent = old; }, 1400);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fallback);
+    else fallback();
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { }
+      ta.remove();
+    }
+  });
+
+  $('dlJson').addEventListener('click', function () {
+    download(($('uid').value.trim() || 'battery-passport') + '.jsonld', 'application/ld+json', JSON.stringify(passport(), null, 2));
+  });
+
+  $('reset').addEventListener('click', function () {
+    $('uid').value = 'EU-BAT-2027-LMT-0001';
+    $('host').value = 'https://passport.example.com/b/';
+    $('model').value = 'TL-LMT-480';
+    $('mfr').value = 'Example Cells GmbH';
+    $('eoid').value = 'DE-EO-0001234';
+    $('country').value = 'DE';
+    $('mdate').value = '2026-11-20';
+    $('sdate').value = '2027-03-01';
+    $('cap').value = '48'; $('volt').value = '36'; $('cycles').value = '800';
+    $('years').value = '5'; $('weight').value = '3.2'; $('cf').value = '0';
+    $('dd').value = ''; $('dis').value = ''; $('cat').value = 'lmt'; $('kwh').value = '1.5';
+    $('chem').value = 'LFP';
+    render();
+  });
+
+  ['cat', 'kwh', 'uid', 'host', 'model', 'mfr', 'eoid', 'country', 'mdate', 'sdate',
+   'cap', 'volt', 'cycles', 'years', 'weight', 'chem', 'cf', 'dd', 'dis'].forEach(function (id) {
+    var el = $(id);
+    el.addEventListener('input', render);
+    el.addEventListener('change', render);
+  });
+
+  /* keep typed values across a language switch */
+  window.__saveState = function () {
+    try {
+      var s = {};
+      ['cat', 'kwh', 'uid', 'host', 'model', 'mfr', 'eoid', 'country', 'mdate', 'sdate',
+       'cap', 'volt', 'cycles', 'years', 'weight', 'chem', 'cf', 'dd', 'dis'].forEach(function (id) { s[id] = $(id).value; });
+      sessionStorage.setItem('tl.bd', JSON.stringify(s));
+    } catch (e) { }
+  };
+
+  (function start() {
+    var restored = false;
+    try {
+      var raw = sessionStorage.getItem('tl.bd');
+      if (raw) {
+        var s = JSON.parse(raw);
+        Object.keys(s).forEach(function (k) { if ($(k)) $(k).value = s[k]; });
+        restored = true;
+      }
+    } catch (e) { }
+    function relabel() { if (window.I18N) window.I18N.apply(document); render(); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', relabel);
+    else relabel();
+    void restored;
+  })();
+})();
+</script>
+<script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+<script>
+(function () {
+  function loadRS() {
+    var s = document.createElement('script');
+    s.src = 'https://jwrkh0943-ctrl.github.io/report-share.js';
+    s.setAttribute('data-report-target', '#resultCard');
+    s.setAttribute('data-cta-href', 'https://jwrkh0943-ctrl.github.io/eu-trade-calc/');
+    s.setAttribute('data-cta-label', 'CBAM & EUDR batch kit');
+    s.setAttribute('data-cta-note', 'Annual import workbook + templates');
+    s.setAttribute('data-lang', (window.I18N && window.I18N.lang) || 'en');
+    document.body.appendChild(s);
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', loadRS); } else { loadRS(); }
+})();
+</script>
+</body>
+</html>

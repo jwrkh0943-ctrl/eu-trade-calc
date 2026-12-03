@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Trade Lab — free EU CBAM calculator and EUDR GeoJSON checker</title>
-<meta name="description" content="Two free browser tools for EU importers: a CBAM certificate cost calculator by CN code, and an EUDR GeoJSON validator that closes rings and fixes coordinates before TRACES. English, German, French, Spanish.">
+<title>Trade Lab — free EU compliance tools: CBAM, EUDR, battery passport, CRA SBOM, PPWR</title>
+<meta name="description" content="Five free browser tools for EU compliance: CBAM certificate cost, EUDR GeoJSON validation, the 2027 battery passport with QR and JSON-LD, a CRA SBOM generator and the PPWR packaging checker. English, German, French, Spanish.">
 <link rel="canonical" href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/">
 <link rel="alternate" hreflang="en" href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/?lang=en">
 <link rel="alternate" hreflang="de" href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/?lang=de">
@@ -16,15 +16,15 @@
 <meta name="theme-color" content="#12356b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Trade Lab">
-<meta property="og:title" content="Trade Lab — CBAM calculator and EUDR GeoJSON checker">
-<meta property="og:description" content="CBAM cost estimate by CN code and an EUDR plot-file validator, both free and both running entirely in your browser.">
+<meta property="og:title" content="Trade Lab — five free EU compliance tools">
+<meta property="og:description" content="CBAM, EUDR, battery passports, CRA SBOMs and PPWR packaging — free tools that run entirely in your browser.">
 <meta property="og:url" content="https://jwrkh0943-ctrl.github.io/eu-trade-calc/">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312356b'/%3E%3Ctext x='32' y='45' font-size='28' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3ETL%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"Trade Lab","url":"https://jwrkh0943-ctrl.github.io/eu-trade-calc/","inLanguage":["en","de","fr","es"],"description":"Free browser tools for EU trade compliance: CBAM certificate cost estimation and EUDR geolocation file validation."}
+{"@context":"https://schema.org","@type":"WebSite","name":"Trade Lab","url":"https://jwrkh0943-ctrl.github.io/eu-trade-calc/","inLanguage":["en","de","fr","es"],"description":"Free browser tools for EU compliance: CBAM certificate cost, EUDR geolocation validation, battery passports, CRA software bills of materials and PPWR packaging checks."}
 </script>
 </head>
 <body>
@@ -35,6 +35,9 @@
     <nav class="nav" aria-label="Main">
       <a href="cbam-calculator.html" data-i18n="nav.cbam">CBAM calculator</a>
       <a href="eudr-geojson-validator.html" data-i18n="nav.eudr">EUDR checker</a>
+      <a class="opt2" href="battery-dpp-generator.html" data-i18n="nav.bd">Battery passport</a>
+      <a class="opt2" href="cra-sbom-generator.html" data-i18n="nav.cr">CRA SBOM</a>
+      <a class="opt2" href="ppwr-packaging-checker.html" data-i18n="nav.pw">PPWR packaging</a>
       <a class="opt" href="https://jwrkh0943-ctrl.github.io/" data-i18n="nav.hub">All free tools</a>
       <span class="langsw" role="group" data-i18n-aria="nav.lang" aria-label="Language">
         <button type="button" data-setlang="en" aria-pressed="true">EN</button><button type="button" data-setlang="de" aria-pressed="false">DE</button><button type="button" data-setlang="fr" aria-pressed="false">FR</button><button type="button" data-setlang="es" aria-pressed="false">ES</button>
@@ -46,8 +49,8 @@
 <main id="main" class="wrap">
   <section class="hero">
     <span class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="hub.eyebrow">EU compliance · 2026 deadlines</span></span>
-    <h1 data-i18n-html="hub.h1">Two files that decide whether your shipment <span class="hl">clears Brussels</span></h1>
-    <p class="lede" data-i18n="hub.lede">CBAM is charging for carbon at the border from 1 January 2026, and EUDR asks for a plot-level map from 30 December 2026. Both tools answer the same question in your browser: is this number, or this file, going to be rejected?</p>
+    <h1 data-i18n-html="hub.h1">Five EU deadlines, <span class="hl">checked in your browser</span></h1>
+    <p class="lede" data-i18n="hub.lede">CBAM charges for carbon at the border, EUDR wants a plot map, the Battery Regulation wants a passport behind a QR code, the Cyber Resilience Act wants an SBOM, and PPWR puts a 50 % ceiling on the air in your parcels. Five tools, five answers, nothing uploaded.</p>
     <div class="hero-meta">
       <span>✓ <span data-i18n="hub.m1">Free, no sign-up</span></span>
       <span>✓ <span data-i18n="hub.m2">Nothing uploaded</span></span>
@@ -57,7 +60,7 @@
 
   <section class="section">
     <h2 data-i18n="hub.pick.h2">Pick the deadline you are facing</h2>
-    <p class="sub" data-i18n="hub.pick.sub">Each tool takes a minute. Neither sends your data anywhere.</p>
+    <p class="sub" data-i18n="hub.pick.sub">Each tool takes a minute and sends nothing anywhere.</p>
     <div class="cards">
       <a class="hcard" href="cbam-calculator.html">
         <div class="ico" aria-hidden="true">🏭</div>
@@ -72,6 +75,27 @@
         <h3 data-i18n="hub.c2.title">EUDR GeoJSON validator</h3>
         <p data-i18n="hub.c2.text">Drop a plot file: structure, WGS84 ranges, swapped lat/lon, unclosed rings, duplicate vertices, six-decimal precision and the 4-hectare polygon rule. Download the corrected .geojson in one click.</p>
         <span class="go" data-i18n="hub.c2.go">Check my plot file →</span>
+      </a>
+      <a class="hcard" href="battery-dpp-generator.html">
+        <div class="ico" aria-hidden="true">🔋</div>
+        <span class="tag" data-i18n="hub.c3.tag">Batteries · 18 Feb 2027</span>
+        <h3 data-i18n="hub.c3.title">Battery passport builder</h3>
+        <p data-i18n="hub.c3.text">Annex XIII public data points, an ISO/IEC 15459-style identifier, a QR generated locally and JSON-LD for your resolver — plus the scope test for LMT, industrial over 2 kWh and EV batteries.</p>
+        <span class="go" data-i18n="hub.c3.go">Build a passport →</span>
+      </a>
+      <a class="hcard" href="cra-sbom-generator.html">
+        <div class="ico" aria-hidden="true">📦</div>
+        <span class="tag" data-i18n="hub.c4.tag">CRA · SBOM 11 Dec 2027</span>
+        <h3 data-i18n="hub.c4.title">CRA SBOM generator</h3>
+        <p data-i18n="hub.c4.text">Paste package.json, a lockfile, requirements.txt, pyproject.toml, composer.json or go.mod and get CycloneDX 1.6 and SPDX 2.3, with direct versus transitive coverage and the support period worked out.</p>
+        <span class="go" data-i18n="hub.c4.go">Generate an SBOM →</span>
+      </a>
+      <a class="hcard" href="ppwr-packaging-checker.html">
+        <div class="ico" aria-hidden="true">📮</div>
+        <span class="tag" data-i18n="hub.c5.tag">PPWR · cap from 2030</span>
+        <h3 data-i18n="hub.c5.title">PPWR packaging checker</h3>
+        <p data-i18n="hub.c5.text">The 50 % empty-space ratio of Article 24 with void fill counted, the sales-packaging rule, and the national EPR register and scheme for all 27 Member States.</p>
+        <span class="go" data-i18n="hub.c5.go">Measure a parcel →</span>
       </a>
     </div>
   </section>
@@ -104,9 +128,9 @@
   </section>
 
   <section class="section prose">
-    <h2 data-i18n="hub.why.h2">Why these two, and why now</h2>
-    <p data-i18n="hub.why.p1">Both files are checked at the border by a system, not by a person. A CN code that is not in Annex I quietly costs nothing; one that is, costs a five-figure sum for a mid-sized importer. A plot file with an unclosed ring is rejected before anyone reads the due diligence behind it. The two failures look different but have the same shape: the rule is mechanical, published, and easy to check before submission — which is exactly the work a browser can do for free.</p>
-    <p data-i18n="hub.why.p2">Both pages use the same sources the authorities use. The CBAM calculator applies the Annex I CN-code list, the 50-tonne threshold of Regulation (EU) 2025/2083, the free-allocation benchmarks of IR (EU) 2025/2620 and the default-value mark-ups of IR (EU) 2025/2621. The EUDR validator follows Article 2(28) on geolocation and Article 38 on the application dates, as amended by Regulation (EU) 2025/2650. Each page names its sources and the date they were checked.</p>
+    <h2 data-i18n="hub.why.h2">Why these five, and why now</h2>
+    <p data-i18n="hub.why.p1">Each of these files is checked by a system before a person reads it: a CN code outside Annex I, a plot file with an unclosed ring, a QR that resolves to nothing, an SBOM without versions, a carton that is 60 % air. The rule is mechanical and published, which is exactly the work a browser can do for free.</p>
+    <p data-i18n="hub.why.p2">Every page uses the sources the authorities use — Regulation (EU) 2023/956 and its implementing acts, 2023/1115 as amended by 2025/2650, 2023/1542 with the Commission\u2019s battery-passport guidance, 2024/2847 and 2025/40 — and names the date it was checked.</p>
     <p class="small" data-i18n="hub.why.small">Trade Lab is an independent project. It is not affiliated with the European Commission, and it is not a substitute for the CBAM registry, TRACES or your customs broker.</p>
   </section>
 </main>
@@ -119,6 +143,9 @@
         <ul>
           <li><a href="cbam-calculator.html" data-i18n="common.foot.cbam">CBAM calculator</a></li>
           <li><a href="eudr-geojson-validator.html" data-i18n="common.foot.eudr">EUDR GeoJSON checker</a></li>
+          <li><a href="battery-dpp-generator.html" data-i18n="common.foot.bd">Battery passport builder</a></li>
+          <li><a href="cra-sbom-generator.html" data-i18n="common.foot.cr">CRA SBOM generator</a></li>
+          <li><a href="ppwr-packaging-checker.html" data-i18n="common.foot.pw">PPWR packaging checker</a></li>
           <li><a href="https://jwrkh0943-ctrl.github.io/privacy.html">Privacy</a></li>
         </ul>
       </div>
@@ -151,6 +178,7 @@
 </footer>
 
 <script src="i18n.js"></script>
+<script src="i18n-extra.js"></script>
 <script>
 (function () {
   var t = document.querySelector('meta[name="twitter:card"]');
