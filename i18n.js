@@ -215,7 +215,7 @@
       'iss.dupid': 'Plot id “{id}” appears {n} times.',
       'iss.crs': 'A “crs” member was found. RFC 7946 dropped it and EUDR expects WGS84; it is removed from the corrected file.',
       'iss.size': 'The file is {mb} MB. A due diligence statement must stay under 25 MB.',
-      'iss.count': '{n} features checked, {p} plots ({poly} polygons, {pt} points), {ha} ha in total.',
+      'iss.count': '{n} features checked, {p} plots ({poly} polygon(s), {pt} point(s)), {ha} ha in total.',
       'iss.nofeat': 'No features found in the file.'
     },
 
@@ -428,7 +428,7 @@
       'iss.dupid': 'Flächen-ID „{id}“ kommt {n} Mal vor.',
       'iss.crs': 'Ein „crs“-Element wurde gefunden. RFC 7946 hat es abgeschafft, die EUDR erwartet WGS84; es wird entfernt.',
       'iss.size': 'Die Datei ist {mb} MB. Eine Sorgfaltserklärung muss unter 25 MB bleiben.',
-      'iss.count': '{n} Features geprüft, {p} Flächen ({poly} Polygone, {pt} Punkte), {ha} ha insgesamt.',
+      'iss.count': '{n} Features geprüft, {p} Flächen ({poly} Polygon(e), {pt} Punkt(e)), {ha} ha insgesamt.',
       'iss.nofeat': 'Keine Features in der Datei gefunden.'
     },
 
@@ -641,7 +641,7 @@
       'iss.dupid': 'L’identifiant « {id} » apparaît {n} fois.',
       'iss.crs': 'Un membre « crs » a été trouvé. La RFC 7946 l’a supprimé et l’EUDR attend du WGS84 ; il est retiré du fichier corrigé.',
       'iss.size': 'Le fichier fait {mb} Mo. Une déclaration doit rester sous 25 Mo.',
-      'iss.count': '{n} entités vérifiées, {p} parcelles ({poly} polygones, {pt} points), {ha} ha au total.',
+      'iss.count': '{n} entités vérifiées, {p} parcelles ({poly} polygone(s), {pt} point(s)), {ha} ha au total.',
       'iss.nofeat': 'Aucune entité trouvée dans le fichier.'
     },
 
@@ -854,7 +854,7 @@
       'iss.dupid': 'El id de parcela «{id}» aparece {n} veces.',
       'iss.crs': 'Se ha encontrado un miembro «crs». RFC 7946 lo eliminó y EUDR espera WGS84; se quita del archivo corregido.',
       'iss.size': 'El archivo ocupa {mb} MB. Una declaración debe quedar por debajo de 25 MB.',
-      'iss.count': '{n} elementos revisados, {p} parcelas ({poly} polígonos, {pt} puntos), {ha} ha en total.',
+      'iss.count': '{n} elementos revisados, {p} parcelas ({poly} polígono(s), {pt} punto(s)), {ha} ha en total.',
       'iss.nofeat': 'No se han encontrado elementos en el archivo.'
     }
   };
