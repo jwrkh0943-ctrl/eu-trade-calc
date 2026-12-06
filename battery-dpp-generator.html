@@ -58,6 +58,8 @@
   <section class="hero">
     <span class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="bd.hero.eyebrow">Batteries Regulation · 18 February 2027</span></span>
     <h1 data-i18n-html="bd.hero.h1">The battery passport, <span class="hl">built and checked before February</span></h1>
+<div class="rc-local-badge" role="note" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%;margin:12px 0 0;padding:7px 13px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.10);color:inherit;font-size:12.5px;line-height:1.5;font-weight:600;letter-spacing:.005em;white-space:normal">🔒 100% client-side · No sign-up · Your numbers stay in this browser</div>
+
     <p class="lede" data-i18n="bd.hero.lede">From 18 February 2027 every LMT battery, industrial battery above 2 kWh and EV battery needs an electronic record reachable by QR code (Regulation (EU) 2023/1542, Art. 77). Fill the Annex XIII data points here and get the identifier, a scannable QR and JSON-LD for your resolver. Nothing leaves this tab.</p>
     <div class="hero-meta">
       <span>✓ <span data-i18n="bd.hero.m1">Scope check in one question</span></span>
@@ -612,5 +614,7 @@
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', loadRS); } else { loadRS(); }
 })();
 </script>
+
+<script src="https://rulecalc.io/url-state.js" defer></script>
 </body>
 </html>
