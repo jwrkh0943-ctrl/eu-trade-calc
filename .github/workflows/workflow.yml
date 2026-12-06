@@ -1,0 +1,40 @@
+name: rulecalc-domain
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rulecalc-domain
+  cancel-in-progress: false
+
+jobs:
+  rewrite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rewrite old github.io URLs to rulecalc.io
+        run: |
+          set -e
+          if ! grep -rq 'jwrkh0943-ctrl\.github\.io' --exclude-dir=.git --exclude='*.py' . ; then
+            echo "nothing to rewrite"
+            exit 0
+          fi
+          grep -rlZ 'jwrkh0943-ctrl\.github\.io' --exclude-dir=.git --exclude='*.py' . > /tmp/files.z
+          xargs -0 -a /tmp/files.z sed -i \
+            -e 's#https://jwrkh0943-ctrl\.github\.io#https://rulecalc.io#g' \
+            -e 's#http://jwrkh0943-ctrl\.github\.io#https://rulecalc.io#g' \
+            -e 's#jwrkh0943-ctrl\.github\.io#rulecalc.io#g'
+      - name: Commit and push
+        run: |
+          set -e
+          git config user.name "jwrkh0943-ctrl"
+          git config user.email "jwrkh0943@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "Point canonical, OG, sitemap and llms URLs at rulecalc.io"
+          git push
