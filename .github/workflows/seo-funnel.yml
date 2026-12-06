@@ -1,0 +1,336 @@
+name: rulecalc seo-funnel
+
+# Adds Google Discover max-image-preview, WebApplication/FAQPage JSON-LD,
+# report-share.js and one footer shop CTA to every page that lacks them.
+# Idempotent: re-running changes nothing. Safe to delete once applied.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rulecalc-seo-funnel
+  cancel-in-progress: false
+
+jobs:
+  harden:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply SEO/GEO and revenue-funnel hardening
+        env:
+          RC_CFG_B64: "eyJyZXBvIjogImV1LXRyYWRlLWNhbGMiLCAiY3RhIjogeyJocmVmIjogImh0dHBzOi8vNzExODIzOTYwMzEyNC5ndW1yb2FkLmNvbS9sL2NiYW0tZXVkci1iYXRjaC1raXQiLCAibGFiZWwiOiAiQ0JBTSAmIEVVRFIgYmF0Y2gga2l0IOKAlCAkMjkiLCAibm90ZSI6ICJHdW1yb2FkIn0sICJvdmVycmlkZXMiOiB7fSwgImNhdGVnb3J5IjogIkZpbmFuY2VBcHBsaWNhdGlvbiJ9"
+        run: |
+          cat > /tmp/seo_funnel.py <<'PYEOF'
+          #!/usr/bin/env python3
+          # -*- coding: utf-8 -*-
+          """rulecalc.io page SEO/GEO + revenue-funnel hardener.
+
+          Runs inside the repository (GitHub Actions) or against a local clone.
+          Idempotent: a second run changes nothing.
+
+          What it does, per HTML page:
+            1. robots meta -> index,follow,max-image-preview:large (Google Discover)
+            2. WebApplication JSON-LD when no WebApplication/SoftwareApplication exists
+            3. FAQPage JSON-LD built from the page's own visible <details> Q&A
+            4. report-share.js (inline report + mobile sticky CTA) when missing
+            5. one footer revenue link to a real Gumroad product when no in-page shop link
+          """
+          import json, os, re, sys, html
+
+          if os.environ.get("RC_CFG_B64"):
+              import base64
+              CFG = json.loads(base64.b64decode(os.environ["RC_CFG_B64"]).decode("utf-8"))
+          else:
+              CFG = json.loads(os.environ.get("RC_CFG", "{}"))
+          REPO = CFG.get("repo", "")
+          DEFAULT_CTA = CFG.get("cta") or {}
+          OVERRIDES = CFG.get("overrides") or {}
+          SITE_NAME = CFG.get("site", "Tools Lab")
+          CATEGORY = CFG.get("category", "FinanceApplication")
+          DRY = os.environ.get("RC_DRY") == "1"
+
+          SKIP_SCHEMA = re.compile(
+              r"(^|/)(404|privacy[^/]*|terms|about|dev-tests|uc-test|"
+              r"google[0-9a-f]+|naver[0-9a-f]+|yandex_[^/]*)\.html$", re.I)
+
+          LANG_OK = set("ko en es fr ja de cs pl id it nl pt zh ar sv da no nb fi ro tr ca he".split())
+
+
+          def label_set(lang):
+              """CTA wording per language (footer line + report-share bar)."""
+              L = {
+                  "ko": ("상점에서 키트·퍼즐북 보기", "Gumroad"),
+                  "en": ("Kits & printable books in our shop", "Gumroad"),
+                  "de": ("Vorlagen & Rätselbücher im Shop", "Gumroad"),
+                  "fr": ("Kits et cahiers de jeux imprimables", "Gumroad"),
+                  "ja": ("キット・印刷できるパズルブック", "Gumroad"),
+                  "es": ("Kits y libros de pasatiempos imprimibles", "Gumroad"),
+                  "it": ("Kit e libri di enigmistica stampabili", "Gumroad"),
+                  "nl": ("Kits en printbare puzzelboeken", "Gumroad"),
+                  "pt": ("Kits e livros de passatempos para imprimir", "Gumroad"),
+                  "ro": ("Kituri și caiete de jocuri printabile", "Gumroad"),
+                  "sv": ("Kit och utskrivbara pysselböcker", "Gumroad"),
+                  "da": ("Kits og printbare puslespilsbøger", "Gumroad"),
+                  "no": ("Kits og utskrivbare puslespillbøker", "Gumroad"),
+                  "fi": ("Sarjat ja tulostettavat pulmakirjat", "Gumroad"),
+                  "pl": ("Zestawy i drukowane książki z łamigłówkami", "Gumroad"),
+                  "cs": ("Sady a tisknutelné knihy hádanek", "Gumroad"),
+                  "id": ("Kit & buku teka-teki siap cetak", "Gumroad"),
+                  "zh": ("工具包與可列印益智書", "Gumroad"),
+                  "ar": ("حزم وكتب ألغاز قابلة للطباعة", "Gumroad"),
+                  "tr": ("Setler ve yazdırılabilir bulmaca kitapları", "Gumroad"),
+                  "ca": ("Kits i llibres de passatemps per imprimir", "Gumroad"),
+                  "he": ("ערכות וספרי חידות להדפסה", "Gumroad"),
+              }
+              return L.get(lang, L["en"])
+
+
+          def jdump(o):
+              return json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+          def strip_tags(s):
+              s = re.sub(r"<br\s*/?>", " ", s, flags=re.I)
+              s = re.sub(r"<[^>]+>", "", s)
+              s = html.unescape(s)
+              s = re.sub(r"\s+", " ", s).strip()
+              return s
+
+
+          def ld_types(text):
+              out = []
+              for block in re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', text, re.S | re.I):
+                  for t in re.findall(r'"@type"\s*:\s*"([^"]+)"', block):
+                      out.append(t)
+                  for arr in re.findall(r'"@type"\s*:\s*\[([^\]]*)\]', block):
+                      out.extend(re.findall(r'"([^"]+)"', arr))
+              return out
+
+
+          def page_lang(text):
+              m = re.search(r'<html[^>]*\blang=["\']([A-Za-z-]+)', text, re.I)
+              lang = (m.group(1).lower() if m else "en").split("-")[0]
+              if lang == "nb":
+                  lang = "no"
+              return lang if lang in LANG_OK else "en"
+
+
+          def add_robots(text):
+              head = re.search(r"<head[^>]*>(.*?)</head>", text, re.S | re.I)
+              if not head:
+                  return text, False
+              h = head.group(1)
+              m = re.search(r'(<meta\s+name=["\']robots["\']\s+content=["\'])([^"\']*)(["\'])', h, re.I)
+              if m:
+                  content = m.group(2)
+                  if "max-image-preview:large" in content or "noindex" in content:
+                      return text, False
+                  parts = [p.strip() for p in re.split(r"[,\s]+", content) if p.strip()]
+                  parts = [p for p in parts if p.lower() not in ("max-image-preview:large", "max-snippet:-1")]
+                  if not any(p.lower() in ("index", "noindex") for p in parts):
+                      parts.insert(0, "index")
+                  parts.append("max-image-preview:large")
+                  new = m.group(1) + ",".join(parts) + m.group(3)
+                  return text[:head.start(1)] + h.replace(m.group(0), new, 1) + text[head.end(1):], True
+              tag = '<meta name="robots" content="index,follow,max-image-preview:large">'
+              vm = re.search(r'<meta\s+name=["\']viewport["\'][^>]*>', h, re.I)
+              if vm:
+                  h2 = h[:vm.end()] + "\n" + tag + h[vm.end():]
+              else:
+                  h2 = "\n" + tag + h
+              return text[:head.start(1)] + h2 + text[head.end(1):], True
+
+
+          def add_webapp(text, url, title, desc, lang, kind):
+              if any(t in ("WebApplication", "SoftwareApplication") for t in ld_types(text)):
+                  return text, False
+              if not re.search(r"<(input|select|textarea|form)\b", text, re.I):
+                  return text, False
+              h1 = re.search(r"<h1[^>]*>(.*?)</h1>", text, re.S | re.I)
+              name = strip_tags(h1.group(1)) if h1 else ""
+              if not (8 <= len(name) <= 120):
+                  name = title.split("—")[0].split("|")[0].strip() or title
+              obj = {
+                  "@context": "https://schema.org",
+                  "@type": "WebApplication",
+                  "name": name,
+                  "url": url,
+                  "description": desc,
+                  "applicationCategory": kind,
+                  "operatingSystem": "Any (web browser)",
+                  "browserRequirements": "Requires JavaScript",
+                  "inLanguage": lang,
+                  "isAccessibleForFree": True,
+                  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+                  "publisher": {"@type": "Organization", "name": "Tools Lab", "url": "https://rulecalc.io/"},
+              }
+              block = '<script type="application/ld+json">\n' + jdump(obj) + "\n</script>\n"
+              return _insert_head(text, block), True
+
+
+          def _insert_head(text, block):
+              m = re.search(r"</head>", text, re.I)
+              if not m:
+                  return text
+              return text[:m.start()] + block + text[m.start():]
+
+
+          def faq_pairs(text):
+              pairs = []
+              for m in re.finditer(r"<details\b[^>]*>(.*?)</details>", text, re.S | re.I):
+                  body = m.group(1)
+                  sm = re.search(r"<summary\b[^>]*>(.*?)</summary>", body, re.S | re.I)
+                  if not sm:
+                      continue
+                  q = strip_tags(sm.group(1))
+                  a = strip_tags(body[sm.end():])
+                  if len(q) < 8 or len(a) < 40:
+                      continue
+                  if not re.search(r"[?？¿؟]$", q):
+                      continue
+                  if len(a) > 900:
+                      a = a[:900].rsplit(" ", 1)[0] + "…"
+                  pairs.append((q, a))
+                  if len(pairs) >= 8:
+                      break
+              return pairs
+
+
+          def add_faq(text):
+              if "FAQPage" in ld_types(text):
+                  return text, 0
+              pairs = faq_pairs(text)
+              if len(pairs) < 2:
+                  return text, 0
+              obj = {
+                  "@context": "https://schema.org",
+                  "@type": "FAQPage",
+                  "mainEntity": [
+                      {"@type": "Question", "name": q,
+                       "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in pairs
+                  ],
+              }
+              block = '<script type="application/ld+json">\n' + jdump(obj) + "\n</script>\n"
+              return _insert_head(text, block), len(pairs)
+
+
+          def add_report_share(text, lang, cta):
+              if "report-share.js" in text:
+                  return text, False
+              label, note = cta.get("label"), cta.get("note", "")
+              attrs = 'data-lang="%s"' % lang
+              if cta.get("href"):
+                  attrs += ' data-cta-href="%s"' % html.escape(cta["href"], quote=True)
+              if label:
+                  attrs += ' data-cta-label="%s"' % html.escape(label, quote=True)
+              if note:
+                  attrs += ' data-cta-note="%s"' % html.escape(note, quote=True)
+              tag = '<script src="https://rulecalc.io/report-share.js" %s></script>\n' % attrs
+              m = re.search(r"</body>", text, re.I)
+              if not m:
+                  return text, False
+              return text[:m.start()] + tag + text[m.start():], True
+
+
+          def add_footer_cta(text, cta):
+              if not cta.get("href"):
+                  return text, False
+              if re.search(r"gumroad\.com|link\.coupang\.com|try\.elevenlabs\.io|pc=rkh0943", text, re.I):
+                  return text, False
+              line = ('<p class="rc-shop" style="margin:16px 0 0;font:inherit;line-height:1.6;opacity:.9">'
+                      '<a href="%s" target="_blank" rel="sponsored noopener" style="color:inherit">%s</a>'
+                      '<span style="opacity:.7"> · %s</span></p>\n'
+                      % (html.escape(cta["href"], quote=True), html.escape(cta.get("label", ""), quote=True),
+                         html.escape(cta.get("note", "Gumroad"), quote=True)))
+              idx = text.lower().rfind("</footer>")
+              if idx >= 0:
+                  return text[:idx] + line + text[idx:], True
+              m = re.search(r"</body>", text, re.I)
+              if m:
+                  return text[:m.start()] + line + text[m.start():], True
+              return text, False
+
+
+          def process(path, rel):
+              raw = open(path, encoding="utf-8").read()
+              text = raw
+              langs = page_lang(text)
+              robots = re.findall(r'<meta\s+name=["\']robots["\']\s+content=["\']([^"\']*)["\']', text, re.I)
+              if any("noindex" in r for r in robots):
+                  return None
+              stats = {"robots": 0, "webapp": 0, "faq": 0, "rs": 0, "cta": 0}
+              text, ch = add_robots(text)
+              stats["robots"] = int(ch)
+
+              is_tool = not SKIP_SCHEMA.search(rel)
+              if is_tool:
+                  url = (re.search(r'<link\s+rel=["\']canonical["\']\s+href=["\']([^"\']+)', text, re.I) or [None, ""])[1]
+                  title = strip_tags((re.search(r"<title>(.*?)</title>", text, re.S | re.I) or [None, ""])[1])
+                  desc = (re.search(r'<meta\s+name=["\']description["\']\s+content=["\']([^"\']*)', text, re.I) or [None, ""])[1]
+                  desc = html.unescape(desc)
+                  if url and title:
+                      text, ch = add_webapp(text, url, title, desc, langs, CATEGORY)
+                      stats["webapp"] = int(ch)
+                  text, n = add_faq(text)
+                  stats["faq"] = n
+                  override = OVERRIDES.get(rel) or {}
+                  cta = dict(DEFAULT_CTA)
+                  cta.update({k: v for k, v in override.items() if v})
+                  label, note = label_set(langs)
+                  cta.setdefault("label", label)
+                  if not cta.get("note"):
+                      cta["note"] = note
+                  text, ch = add_report_share(text, langs, cta)
+                  stats["rs"] = int(ch)
+                  text, ch = add_footer_cta(text, cta)
+                  stats["cta"] = int(ch)
+
+              if text != raw:
+                  if not DRY:
+                      open(path, "w", encoding="utf-8").write(text)
+                  return rel, stats
+              return None
+
+
+          def main():
+              root = os.path.dirname(os.path.abspath(__file__))
+              if not os.path.isdir(os.path.join(root, ".git")):
+                  root = os.getcwd()
+              changed = []
+              for dirpath, dirnames, filenames in os.walk(root):
+                  dirnames[:] = [d for d in dirnames if d not in (".git", "node_modules", ".github")]
+                  for fn in sorted(filenames):
+                      if not fn.endswith(".html"):
+                          continue
+                      full = os.path.join(dirpath, fn)
+                      rel = os.path.relpath(full, root).replace(os.sep, "/")
+                      if os.path.getsize(full) < 600:
+                          continue
+                      r = process(full, rel)
+                      if r:
+                          changed.append(r)
+              tot = {"robots": 0, "webapp": 0, "faq": 0, "rs": 0, "cta": 0}
+              for rel, st in changed:
+                  print("  %-58s %s" % (rel, " ".join("%s=%d" % (k, v) for k, v in st.items() if v)))
+                  for k in tot:
+                      tot[k] += st[k]
+              print("SUMMARY %s changed=%d %s" % (REPO, len(changed), json.dumps(tot)))
+
+
+          if __name__ == "__main__":
+              main()
+          PYEOF
+          python3 /tmp/seo_funnel.py
+      - name: Commit changed pages
+        run: |
+          git config user.name "jwrkh0943-ctrl"
+          git config user.email "jwrkh0943@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "SEO/GEO + revenue funnel: max-image-preview, WebApplication/FAQPage, report-share, shop CTA"
+          git push
