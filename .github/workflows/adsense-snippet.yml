@@ -1,0 +1,144 @@
+name: rulecalc adsense-snippet
+
+# Adds the AdSense loader
+#   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2935953160873995" crossorigin="anonymous"></script>
+# (and the google-adsense-account meta tag) to the <head> of every HTML page
+# that lacks it. Skips site-verification files, noindex pages and 404.
+# Idempotent: re-running changes nothing. Safe to delete once applied.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rulecalc-seo-funnel
+  cancel-in-progress: false
+
+jobs:
+  snippet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add AdSense snippet to pages missing it
+        run: |
+          cat > /tmp/adsense_snippet.py <<'PYEOF'
+          #!/usr/bin/env python3
+          # -*- coding: utf-8 -*-
+          """rulecalc.io AdSense snippet adder.
+
+          Runs inside the repository (GitHub Actions) or against a local clone.
+          Idempotent: a second run changes nothing.
+
+          Per HTML page, in <head>:
+            - <meta name="google-adsense-account" content="ca-pub-2935953160873995">  (if missing)
+            - <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2935953160873995" crossorigin="anonymous"></script>
+
+          Skipped on purpose: files under 600 bytes (Google/Yandex/Naver site-verification
+          files), pages whose robots meta says noindex (404 and dev-test pages).
+          """
+          import os, re, sys
+
+          CLIENT = "ca-pub-2935953160873995"
+          SCRIPT_TAG = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/'
+                        'adsbygoogle.js?client=%s" crossorigin="anonymous"></script>' % CLIENT)
+          META_RE = re.compile(
+              r'<meta\s+name=["\']google-adsense-account["\']\s+content=["\'][^"\']*["\']\s*/?>', re.I)
+          SCRIPT_MARK = "adsbygoogle.js?client=" + CLIENT
+          DRY = os.environ.get("RC_DRY") == "1"
+
+
+          def head_span(text):
+              m = re.search(r"<head[^>]*>", text, re.I)
+              if not m:
+                  return None
+              e = re.search(r"</head>", text[m.end():], re.I)
+              if not e:
+                  return None
+              return m.end(), m.end() + e.start()
+
+
+          def insert(text):
+              span = head_span(text)
+              if span is None:
+                  return text, False
+              hs, he = span
+              head = text[hs:he]
+              if SCRIPT_MARK in head:
+                  return text, False
+              if re.search(r'<script[^>]+src=["\'][^"\']*pagead2\.googlesyndication\.com[^"\']*["\']', head, re.I):
+                  return text, False
+
+              meta_added = False
+              m = META_RE.search(head)
+              if m:
+                  pos = hs + m.end()
+              else:
+                  meta_added = True
+                  pos = None
+                  for pat in (r'<meta\s+name=["\']google-adsense-account["\'][^>]*>',
+                              r'<meta\s+name=["\']viewport["\'][^>]*>',
+                              r'<meta\s+charset=["\'][^"\']*["\'][^>]*>'):
+                      mm = re.search(pat, head, re.I)
+                      if mm:
+                          pos = hs + mm.end()
+                          break
+                  if pos is None:
+                      pos = hs
+
+              block = ""
+              if meta_added:
+                  block += '<meta name="google-adsense-account" content="%s">\n' % CLIENT
+              block += SCRIPT_TAG + "\n"
+              if pos < len(text) and text[pos] == "\n":
+                  pos += 1
+              return text[:pos] + block + text[pos:], True
+
+
+          def main():
+              root = os.getcwd()
+              changed = []
+              for dirpath, dirnames, filenames in os.walk(root):
+                  dirnames[:] = sorted(d for d in dirnames if d not in (".git", "node_modules", ".github"))
+                  for fn in sorted(filenames):
+                      if not fn.endswith(".html"):
+                          continue
+                      full = os.path.join(dirpath, fn)
+                      rel = os.path.relpath(full, root).replace(os.sep, "/")
+                      if os.path.getsize(full) < 600:
+                          continue
+                      raw = open(full, encoding="utf-8").read()
+                      robots = re.findall(r'<meta\s+name=["\']robots["\']\s+content=["\']([^"\']*)', raw, re.I)
+                      if any("noindex" in r.lower() for r in robots):
+                          continue
+                      if fn.lower() == "404.html":
+                          continue
+                      text, ch = insert(raw)
+                      if ch and text != raw:
+                          if not DRY:
+                              open(full, "w", encoding="utf-8").write(text)
+                          changed.append(rel)
+              for rel in changed:
+                  print("  adsense " + rel)
+              print("SUMMARY adsense changed=%d" % len(changed))
+
+
+          if __name__ == "__main__":
+              main()
+          PYEOF
+          python3 /tmp/adsense_snippet.py
+      - name: Commit changed pages
+        run: |
+          git config user.name "jwrkh0943-ctrl"
+          git config user.email "jwrkh0943@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "AdSense: add adsbygoogle loader to pages missing it"
+          for i in 1 2 3; do
+            if git push; then exit 0; fi
+            git pull --rebase origin main
+          done
+          exit 1
