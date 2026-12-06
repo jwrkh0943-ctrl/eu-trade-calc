@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jwrkh0943-ctrl.github.io/eu-trade-calc/sitemap.xml
+Sitemap: https://rulecalc.io/eu-trade-calc/sitemap.xml
