@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: rulecalc-domain
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   rewrite:
@@ -20,11 +20,15 @@ jobs:
       - name: Rewrite old github.io URLs to rulecalc.io
         run: |
           set -e
-          if ! grep -rq 'jwrkh0943-ctrl\.github\.io' --exclude-dir=.git --exclude='*.py' . ; then
+          # .github is skipped on purpose: the push token cannot create or update
+          # workflow files (no `workflows` permission), and the plain string
+          # "jwrkh0943-ctrl.github.io" is this repository's real name (ROOT_REPO in
+          # enhance.yml), not a stale URL.
+          if ! grep -rq 'jwrkh0943-ctrl\.github\.io' --exclude-dir=.git --exclude-dir=.github --exclude='*.py' . ; then
             echo "nothing to rewrite"
             exit 0
           fi
-          grep -rlZ 'jwrkh0943-ctrl\.github\.io' --exclude-dir=.git --exclude='*.py' . > /tmp/files.z
+          grep -rlZ 'jwrkh0943-ctrl\.github\.io' --exclude-dir=.git --exclude-dir=.github --exclude='*.py' . > /tmp/files.z
           xargs -0 -a /tmp/files.z sed -i \
             -e 's#https://jwrkh0943-ctrl\.github\.io#https://rulecalc.io#g' \
             -e 's#http://jwrkh0943-ctrl\.github\.io#https://rulecalc.io#g' \
@@ -35,6 +39,8 @@ jobs:
           git config user.name "jwrkh0943-ctrl"
           git config user.email "jwrkh0943@gmail.com"
           git add -A
+          # Never commit workflow files: such a push is rejected.
+          git reset -q -- .github/workflows 2>/dev/null || true
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "Point canonical, OG, sitemap and llms URLs at rulecalc.io"
           git push
