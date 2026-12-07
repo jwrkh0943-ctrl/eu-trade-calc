@@ -9,8 +9,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: rulecalc-domain
-  cancel-in-progress: true
+  group: rulecalc-main-write
+  cancel-in-progress: false
 
 jobs:
   rewrite:
@@ -35,12 +35,29 @@ jobs:
             -e 's#jwrkh0943-ctrl\.github\.io#rulecalc.io#g'
       - name: Commit and push
         run: |
-          set -e
+          set -u
           git config user.name "jwrkh0943-ctrl"
           git config user.email "jwrkh0943@gmail.com"
-          git add -A
-          # Never commit workflow files: such a push is rejected.
-          git reset -q -- .github/workflows 2>/dev/null || true
-          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
-          git commit -m "Point canonical, OG, sitemap and llms URLs at rulecalc.io"
-          git push
+          rewrite() {
+            grep -rlZ 'jwrkh0943-ctrl\.github\.io' --exclude-dir=.git --exclude-dir=.github --exclude='*.py' . > /tmp/files.z 2>/dev/null || true
+            if [ -s /tmp/files.z ]; then
+              xargs -0 -a /tmp/files.z sed -i \
+                -e 's#https://jwrkh0943-ctrl\.github\.io#https://rulecalc.io#g' \
+                -e 's#http://jwrkh0943-ctrl\.github\.io#https://rulecalc.io#g' \
+                -e 's#jwrkh0943-ctrl\.github\.io#rulecalc.io#g'
+            fi
+          }
+          for attempt in 1 2 3 4 5; do
+            rewrite
+            git add -A
+            # Never commit workflow files: such a push is rejected.
+            git reset -q -- .github/workflows 2>/dev/null || true
+            if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+            git commit -m "Point canonical, OG, sitemap and llms URLs at rulecalc.io"
+            if git push; then echo "pushed (attempt $attempt)"; exit 0; fi
+            echo "push rejected (attempt $attempt) - resetting to origin/main and re-applying the rewrite"
+            git fetch -q origin main
+            git reset -q --hard FETCH_HEAD
+            sleep $((attempt * 5))
+          done
+          exit 1

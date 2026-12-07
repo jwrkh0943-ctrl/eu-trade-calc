@@ -17,7 +17,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: rulecalc-adsense-policy-${{ github.repository }}
+  group: rulecalc-main-write
   cancel-in-progress: false
 
 jobs:
@@ -133,6 +133,7 @@ jobs:
           git config user.name "jwrkh0943-ctrl"
           git config user.email "jwrkh0943@gmail.com"
           git add -A
+          git reset -q -- .github/workflows 2>/dev/null || true
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "policy: privacy page, footer link and ad/affiliate wording fixes"
           for i in 1 2 3; do

@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: rulecalc-seo-funnel
+  group: rulecalc-main-write
   cancel-in-progress: false
 
 jobs:
@@ -331,6 +331,20 @@ jobs:
           git config user.name "jwrkh0943-ctrl"
           git config user.email "jwrkh0943@gmail.com"
           git add -A
+          git reset -q -- .github/workflows 2>/dev/null || true
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "SEO/GEO + revenue funnel: max-image-preview, WebApplication/FAQPage, report-share, shop CTA"
-          git push
+          if git push; then echo "pushed (attempt 1)"; exit 0; fi
+          for attempt in 1 2 3 4 5; do
+            echo "push rejected (attempt $attempt) - fetching origin/main and rebasing"
+            git fetch -q origin main
+            git rebase --abort 2>/dev/null || true
+            if ! git rebase FETCH_HEAD; then
+              git rebase --abort 2>/dev/null || true
+              echo "rebase conflict - this run stops here; the next run re-applies the same idempotent step"
+              exit 1
+            fi
+            if git push; then echo "pushed (attempt $attempt)"; exit 0; fi
+            sleep $((attempt * 5))
+          done
+          exit 1
